@@ -18,8 +18,18 @@ OUTPUT_COLUMNS = [
 
 def load_few_shot(tables) -> list[dict]:
     """A few sample_messages.csv rows for tone/format only — NEVER a lookup table."""
-    # TODO: take 2-3 diverse rows (one notify/digest/mute) as style examples
-    raise NotImplementedError
+    sample = tables["sample_messages"]
+    examples = []
+    for action in ("notify", "digest", "mute"):
+        rows = sample[sample["action"] == action]
+        if not rows.empty:
+            row = rows.iloc[0]
+            examples.append({
+                "action": row["action"],
+                "message_type": row["message_type"],
+                "reason": row["reason"],
+            })
+    return examples
 
 
 def main() -> None:

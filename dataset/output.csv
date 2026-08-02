@@ -1,111 +1,111 @@
 message_id,action,message_type,reason,confidence,evidence_message_ids
-msg_023,,,,,
-msg_091,,,,,
-msg_090,,,,,
-msg_048,,,,,
-msg_040,,,,,
-msg_075,,,,,
-msg_005,,,,,
-msg_104,,,,,
-msg_069,,,,,
-msg_107,,,,,
-msg_070,,,,,
-msg_003,,,,,
-msg_099,,,,,
-msg_008,,,,,
-msg_092,,,,,
-msg_060,,,,,
-msg_004,,,,,
-msg_030,,,,,
-msg_045,,,,,
-msg_052,,,,,
-msg_009,,,,,
-msg_071,,,,,
-msg_016,,,,,
-msg_065,,,,,
-msg_038,,,,,
-msg_086,,,,,
-msg_014,,,,,
-msg_094,,,,,
-msg_029,,,,,
-msg_105,,,,,
-msg_002,,,,,
-msg_010,,,,,
-msg_078,,,,,
-msg_013,,,,,
-msg_018,,,,,
-msg_044,,,,,
-msg_032,,,,,
-msg_106,,,,,
-msg_006,,,,,
-msg_109,,,,,
-msg_108,,,,,
-msg_019,,,,,
-msg_088,,,,,
-msg_056,,,,,
-msg_027,,,,,
-msg_050,,,,,
-msg_083,,,,,
-msg_063,,,,,
-msg_033,,,,,
-msg_061,,,,,
-msg_020,,,,,
-msg_017,,,,,
-msg_058,,,,,
-msg_026,,,,,
-msg_047,,,,,
-msg_046,,,,,
-msg_042,,,,,
-msg_079,,,,,
-msg_098,,,,,
-msg_037,,,,,
-msg_007,,,,,
-msg_085,,,,,
-msg_001,,,,,
-msg_021,,,,,
-msg_028,,,,,
-msg_012,,,,,
-msg_064,,,,,
-msg_103,,,,,
-msg_031,,,,,
-msg_057,,,,,
-msg_087,,,,,
-msg_067,,,,,
-msg_039,,,,,
-msg_082,,,,,
-msg_066,,,,,
-msg_049,,,,,
-msg_015,,,,,
-msg_051,,,,,
-msg_097,,,,,
-msg_089,,,,,
-msg_053,,,,,
-msg_059,,,,,
-msg_024,,,,,
-msg_072,,,,,
-msg_036,,,,,
-msg_076,,,,,
-msg_055,,,,,
-msg_102,,,,,
-msg_080,,,,,
-msg_093,,,,,
-msg_034,,,,,
-msg_035,,,,,
-msg_101,,,,,
-msg_041,,,,,
-msg_011,,,,,
-msg_110,,,,,
-msg_095,,,,,
-msg_074,,,,,
-msg_073,,,,,
-msg_054,,,,,
-msg_068,,,,,
-msg_100,,,,,
-msg_062,,,,,
-msg_096,,,,,
-msg_043,,,,,
-msg_077,,,,,
-msg_081,,,,,
-msg_025,,,,,
-msg_084,,,,,
-msg_022,,,,,
+msg_023,digest,business_update,"Offline heuristic stub: priority_score=45, relationship_strength=0.60.",0.75,message_0243;message_0102
+msg_091,digest,business_update,"Offline heuristic stub: priority_score=49, relationship_strength=0.48.",0.75,message_0238;message_0320
+msg_090,mute,spam,"Offline heuristic stub: priority_score=28, relationship_strength=0.57.",0.75,message_0339;message_0338
+msg_048,mute,scam,Low-trust sender combined with payment/OTP-style request.,0.8,none
+msg_040,mute,unknown,User has muted this group.,0.8,none
+msg_075,mute,promotion,"Offline heuristic stub: priority_score=32, relationship_strength=0.83.",0.75,message_0205;message_0206
+msg_005,digest,event,"Offline heuristic stub: priority_score=60, relationship_strength=0.69.",0.75,message_0390;message_0332
+msg_104,mute,spam,"Offline heuristic stub: priority_score=7, relationship_strength=0.14.",0.75,message_0115;message_0232
+msg_069,mute,unknown,User has muted this group.,0.8,none
+msg_107,mute,spam,"Offline heuristic stub: priority_score=21, relationship_strength=0.41.",0.75,message_0214;message_0173
+msg_070,digest,unknown,Message arrived during the user's do-not-disturb window.,0.75,none
+msg_003,digest,business_update,"Offline heuristic stub: priority_score=57, relationship_strength=0.83.",0.75,message_0031;message_0267
+msg_099,digest,business_update,"Offline heuristic stub: priority_score=38, relationship_strength=0.77.",0.75,message_0055;message_0249
+msg_008,digest,unknown,Message arrived during the user's do-not-disturb window.,0.75,none
+msg_092,mute,scam,"First-time contact is asking for payment, OTP, or credentials.",0.93,none
+msg_060,notify,event,"Offline heuristic stub: priority_score=67, relationship_strength=0.83.",0.8,message_0176;message_0404
+msg_004,mute,promotion,"Offline heuristic stub: priority_score=32, relationship_strength=0.83.",0.75,message_0245;message_0064
+msg_030,mute,unknown,User has muted this group.,0.8,none
+msg_045,digest,business_update,"Offline heuristic stub: priority_score=35, relationship_strength=0.69.",0.75,message_0061;message_0146
+msg_052,mute,scam,Business sender is unverified and its message domain does not match its official domain.,0.97,none
+msg_009,mute,unknown,User has muted this group.,0.8,none
+msg_071,mute,spam,"Offline heuristic stub: priority_score=24, relationship_strength=0.48.",0.75,message_0197
+msg_016,digest,unknown,Message arrived during the user's do-not-disturb window.,0.75,none
+msg_065,digest,business_update,"Offline heuristic stub: priority_score=39, relationship_strength=0.48.",0.75,message_0186;message_0185
+msg_038,mute,spam,"Offline heuristic stub: priority_score=18, relationship_strength=0.25.",0.75,message_0132;message_0131
+msg_086,mute,promotion,"Offline heuristic stub: priority_score=12, relationship_strength=0.45.",0.75,none
+msg_014,mute,promotion,User previously opted out of promotions from this business.,0.9,none
+msg_094,mute,promotion,"Offline heuristic stub: priority_score=17, relationship_strength=0.04.",0.75,message_0356;message_0357
+msg_029,mute,spam,"Offline heuristic stub: priority_score=15, relationship_strength=0.69.",0.75,message_0390;message_0332
+msg_105,mute,spam,"Offline heuristic stub: priority_score=1, relationship_strength=0.41.",0.75,message_0373;message_0233
+msg_002,digest,business_update,"Offline heuristic stub: priority_score=42, relationship_strength=0.83.",0.75,message_0371;message_0230
+msg_010,mute,promotion,"Offline heuristic stub: priority_score=14, relationship_strength=0.48.",0.75,message_0011;message_0242
+msg_078,mute,unknown,User has muted this group.,0.8,none
+msg_013,mute,scam,Low-trust sender combined with payment/OTP-style request.,0.8,none
+msg_018,mute,spam,"Offline heuristic stub: priority_score=16, relationship_strength=0.22.",0.75,message_0026;message_0102
+msg_044,digest,business_update,"Offline heuristic stub: priority_score=48, relationship_strength=0.45.",0.75,message_0036;message_0144
+msg_032,mute,spam,"Offline heuristic stub: priority_score=34, relationship_strength=0.69.",0.75,message_0374;message_0285
+msg_106,digest,business_update,"Offline heuristic stub: priority_score=61, relationship_strength=0.72.",0.75,message_0234;message_0377
+msg_006,notify,personal,"Offline heuristic stub: priority_score=75, relationship_strength=1.00.",0.8,message_0410;message_0130
+msg_109,mute,scam,Low-trust sender combined with payment/OTP-style request.,0.8,none
+msg_108,mute,scam,Business sender is unverified and its message domain does not match its official domain.,0.97,none
+msg_019,mute,scam,Business sender is unverified and its message domain does not match its official domain.,0.97,none
+msg_088,mute,unknown,User has muted this group.,0.8,none
+msg_056,mute,unknown,User has muted this group.,0.8,none
+msg_027,mute,promotion,"Offline heuristic stub: priority_score=14, relationship_strength=0.48.",0.75,message_0272;message_0109
+msg_050,mute,promotion,"Offline heuristic stub: priority_score=32, relationship_strength=0.83.",0.75,message_0156;message_0155
+msg_083,mute,spam,"Offline heuristic stub: priority_score=22, relationship_strength=0.45.",0.75,none
+msg_063,digest,business_update,"Offline heuristic stub: priority_score=53, relationship_strength=0.55.",0.75,message_0364;message_0254
+msg_033,digest,business_update,"Offline heuristic stub: priority_score=60, relationship_strength=0.69.",0.75,message_0409;message_0280
+msg_061,mute,unknown,User has muted this group.,0.8,none
+msg_020,digest,business_update,"Offline heuristic stub: priority_score=43, relationship_strength=0.37.",0.75,message_0096;message_0114
+msg_017,mute,unknown,User has muted this group.,0.8,none
+msg_058,mute,unknown,User has muted this group.,0.8,none
+msg_026,mute,scam,Business sender is unverified and its message domain does not match its official domain.,0.97,none
+msg_047,notify,personal,"Offline heuristic stub: priority_score=67, relationship_strength=0.83.",0.8,message_0410;message_0130
+msg_046,mute,spam,"Offline heuristic stub: priority_score=21, relationship_strength=0.41.",0.75,message_0148;message_0024
+msg_042,notify,personal,"Offline heuristic stub: priority_score=67, relationship_strength=0.83.",0.8,message_0057;message_0240
+msg_079,mute,spam,"Offline heuristic stub: priority_score=21, relationship_strength=0.41.",0.75,message_0214;message_0173
+msg_098,digest,business_update,"Offline heuristic stub: priority_score=60, relationship_strength=0.69.",0.75,message_0054;message_0226
+msg_037,digest,business_update,"Offline heuristic stub: priority_score=50, relationship_strength=1.00.",0.75,message_0410;message_0130
+msg_007,mute,spam,"Offline heuristic stub: priority_score=29, relationship_strength=0.57.",0.75,message_0070;message_0275
+msg_085,mute,scam,Business sender is unverified and its message domain does not match its official domain.,0.97,none
+msg_001,notify,personal,"Offline heuristic stub: priority_score=67, relationship_strength=0.83.",0.8,message_0057;message_0240
+msg_021,notify,personal,"Offline heuristic stub: priority_score=75, relationship_strength=1.00.",0.8,message_0410;message_0130
+msg_028,mute,promotion,User previously opted out of promotions from this business.,0.9,none
+msg_012,mute,spam,"Offline heuristic stub: priority_score=0, relationship_strength=0.14.",0.75,message_0194;message_0193
+msg_064,mute,scam,Low-trust sender combined with payment/OTP-style request.,0.8,none
+msg_103,digest,business_update,"Offline heuristic stub: priority_score=35, relationship_strength=0.69.",0.75,message_0390;message_0332
+msg_031,digest,event,"Offline heuristic stub: priority_score=48, relationship_strength=0.97.",0.75,message_0055;message_0249
+msg_057,digest,business_update,"Offline heuristic stub: priority_score=42, relationship_strength=0.83.",0.75,message_0371;message_0230
+msg_087,mute,unknown,User has muted this group.,0.8,none
+msg_067,digest,business_update,"Offline heuristic stub: priority_score=50, relationship_strength=1.00.",0.75,message_0410;message_0130
+msg_039,notify,personal,"Offline heuristic stub: priority_score=75, relationship_strength=1.00.",0.8,message_0255;message_0037
+msg_082,digest,personal,"Offline heuristic stub: priority_score=42, relationship_strength=0.83.",0.75,message_0380;message_0218
+msg_066,mute,promotion,User previously opted out of promotions from this business.,0.9,none
+msg_049,digest,business_update,"Offline heuristic stub: priority_score=57, relationship_strength=0.83.",0.75,message_0153;message_0291
+msg_015,digest,business_update,"Offline heuristic stub: priority_score=49, relationship_strength=0.48.",0.75,message_0086;message_0085
+msg_051,mute,promotion,User previously opted out of promotions from this business.,0.9,none
+msg_097,digest,business_update,"Offline heuristic stub: priority_score=60, relationship_strength=0.69.",0.75,message_0054;message_0226
+msg_089,mute,spam,"Offline heuristic stub: priority_score=27, relationship_strength=0.04.",0.75,message_0301
+msg_053,mute,spam,"Offline heuristic stub: priority_score=14, relationship_strength=0.69.",0.75,message_0411;message_0253
+msg_059,digest,business_update,"Offline heuristic stub: priority_score=46, relationship_strength=0.41.",0.75,message_0214;message_0173
+msg_024,mute,promotion,User previously opted out of promotions from this business.,0.9,none
+msg_072,mute,spam,"Offline heuristic stub: priority_score=24, relationship_strength=0.48.",0.75,message_0086;message_0085
+msg_036,mute,scam,Business sender is unverified and its message domain does not match its official domain.,0.97,none
+msg_076,mute,scam,Business sender is unverified and its message domain does not match its official domain.,0.97,none
+msg_055,notify,personal,"Offline heuristic stub: priority_score=67, relationship_strength=0.83.",0.8,message_0387;message_0166
+msg_102,digest,business_update,"Offline heuristic stub: priority_score=42, relationship_strength=0.83.",0.75,message_0371;message_0230
+msg_080,digest,business_update,"Offline heuristic stub: priority_score=50, relationship_strength=1.00.",0.75,message_0410;message_0130
+msg_093,mute,scam,"First-time contact is asking for payment, OTP, or credentials.",0.93,none
+msg_034,mute,unknown,User has muted this group.,0.8,none
+msg_035,mute,promotion,"Offline heuristic stub: priority_score=14, relationship_strength=0.48.",0.75,message_0126;message_0125
+msg_101,digest,unknown,Message arrived during the user's do-not-disturb window.,0.75,none
+msg_041,digest,business_update,"Offline heuristic stub: priority_score=50, relationship_strength=0.69.",0.75,message_0137;message_0138
+msg_011,mute,unknown,User has muted this group.,0.8,none
+msg_110,digest,business_update,"Offline heuristic stub: priority_score=43, relationship_strength=0.37.",0.75,message_0238;message_0320
+msg_095,mute,scam,Low-trust sender combined with payment/OTP-style request.,0.8,none
+msg_074,mute,unknown,User has muted this group.,0.8,none
+msg_073,mute,scam,Low-trust sender combined with payment/OTP-style request.,0.8,none
+msg_054,mute,scam,Low-trust sender combined with payment/OTP-style request.,0.8,none
+msg_068,mute,spam,"Offline heuristic stub: priority_score=24, relationship_strength=0.48.",0.75,message_0191
+msg_100,digest,business_update,"Offline heuristic stub: priority_score=63, relationship_strength=0.77.",0.75,message_0055;message_0249
+msg_062,digest,unknown,Message arrived during the user's do-not-disturb window.,0.75,none
+msg_096,mute,spam,"Offline heuristic stub: priority_score=8, relationship_strength=0.15.",0.75,none
+msg_043,digest,business_update,"Offline heuristic stub: priority_score=55, relationship_strength=1.00.",0.75,message_0410;message_0130
+msg_077,digest,unknown,Message arrived during the user's do-not-disturb window.,0.75,none
+msg_081,mute,spam,"Offline heuristic stub: priority_score=22, relationship_strength=0.45.",0.75,none
+msg_025,digest,business_update,"Offline heuristic stub: priority_score=57, relationship_strength=0.83.",0.75,message_0106;message_0105
+msg_084,mute,promotion,"Offline heuristic stub: priority_score=12, relationship_strength=0.45.",0.75,none
+msg_022,digest,business_update,"Offline heuristic stub: priority_score=53, relationship_strength=0.55.",0.75,message_0151;message_0099
