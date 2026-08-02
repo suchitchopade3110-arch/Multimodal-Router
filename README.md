@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # HackerRank Orchestrate
 
 Starter repository for the **HackerRank Orchestrate** 24-hour hackathon.
@@ -128,3 +129,6 @@ Before submitting, confirm:
 - `output.csv` has one row per row in `dataset/messages.csv`.
 - `output.csv` has the exact required columns in the exact required order.
 - Your runnable code and setup instructions are included in `code.zip`.
+=======
+# Multimodal-Router
+>>>>>>> 9ab9366f43570719fae60ca308511e371d08864d
