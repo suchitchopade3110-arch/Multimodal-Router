@@ -1,111 +1,111 @@
 message_id,action,message_type,reason,confidence,evidence_message_ids
-msg_023,digest,business_update,"Offline heuristic stub: priority_score=45, relationship_strength=0.60.",0.75,message_0243;message_0102
-msg_091,digest,business_update,"Offline heuristic stub: priority_score=49, relationship_strength=0.48.",0.75,message_0238;message_0320
-msg_090,mute,spam,"Offline heuristic stub: priority_score=28, relationship_strength=0.57.",0.75,message_0339;message_0338
-msg_048,mute,scam,Low-trust sender combined with payment/OTP-style request.,0.8,none
+msg_023,notify,payment,The verified bank sent an important account and card payment update that the user has previously engaged with.,0.95,message_0243
+msg_091,mute,scam,"The message asks for a 6-digit login code to maintain workspace access, which is a common phishing tactic.",0.99,message_0238
+msg_090,digest,personal,"The incoming message appears to be a direct personal inquiry from an individual regarding a package mix-up, suggesting immediate relevance.",0.82,none
+msg_048,mute,scam,"The incoming message instructs immediate payment via QR code regarding penalties under threat of access card blocking, which closely matches previously reported suspicious scam messages in the group.",0.95,message_0151;message_0152;message_0237
 msg_040,mute,unknown,User has muted this group.,0.8,none
-msg_075,mute,promotion,"Offline heuristic stub: priority_score=32, relationship_strength=0.83.",0.75,message_0205;message_0206
-msg_005,digest,event,"Offline heuristic stub: priority_score=60, relationship_strength=0.69.",0.75,message_0390;message_0332
-msg_104,mute,spam,"Offline heuristic stub: priority_score=7, relationship_strength=0.14.",0.75,message_0115;message_0232
+msg_075,notify,business_update,"The message is a verified business update from Grab regarding an active ride booking for today, requiring user awareness.",0.95,message_0206
+msg_005,notify,personal,"The sender is holding an item for the user with a specific deadline, requiring immediate attention based on prior successful interactions in this marketplace.",0.88,message_0231;message_0332
+msg_104,notify,personal,"The sender is following up on a specific item discussed previously, and it requires a timely response.",0.85,message_0224
 msg_069,mute,unknown,User has muted this group.,0.8,none
-msg_107,mute,spam,"Offline heuristic stub: priority_score=21, relationship_strength=0.41.",0.75,message_0214;message_0173
+msg_107,mute,scam,"The message asks for OTP verification to keep wallet payments active, which matches known phishing patterns.",0.99,message_0213;message_0056
 msg_070,digest,unknown,Message arrived during the user's do-not-disturb window.,0.75,none
-msg_003,digest,business_update,"Offline heuristic stub: priority_score=57, relationship_strength=0.83.",0.75,message_0031;message_0267
-msg_099,digest,business_update,"Offline heuristic stub: priority_score=38, relationship_strength=0.77.",0.75,message_0055;message_0249
+msg_003,notify,business_update,"The message is a verified business update about an active delivery expected today, matching the user's expected context.",0.95,message_0031
+msg_099,digest,event,"The message shares review notes that are not blocking for tonight, making it suitable for a digest rather than an immediate notification.",0.88,message_0227
 msg_008,digest,unknown,Message arrived during the user's do-not-disturb window.,0.75,none
 msg_092,mute,scam,"First-time contact is asking for payment, OTP, or credentials.",0.93,none
-msg_060,notify,event,"Offline heuristic stub: priority_score=67, relationship_strength=0.83.",0.8,message_0176;message_0404
-msg_004,mute,promotion,"Offline heuristic stub: priority_score=32, relationship_strength=0.83.",0.75,message_0245;message_0064
+msg_060,notify,urgent,An important time-sensitive academic deadline message from the faculty advising group that requires immediate attention before the 5 PM portal lock.,0.95,message_0284;message_0176
+msg_004,notify,business_update,"The verified healthcare business Apollo 24|7 sent an update regarding an upcoming clinic appointment, matching previous high-engagement interactions.",0.92,message_0245
 msg_030,mute,unknown,User has muted this group.,0.8,none
-msg_045,digest,business_update,"Offline heuristic stub: priority_score=35, relationship_strength=0.69.",0.75,message_0061;message_0146
+msg_045,notify,urgent,"The message indicates an immediate delivery action requiring user confirmation at the gate within a short window, warranting an interruption.",0.85,none
 msg_052,mute,scam,Business sender is unverified and its message domain does not match its official domain.,0.97,none
 msg_009,mute,unknown,User has muted this group.,0.8,none
-msg_071,mute,spam,"Offline heuristic stub: priority_score=24, relationship_strength=0.48.",0.75,message_0197
+msg_071,digest,personal,"The message is a casual personal note about a tentative meeting without a strict time, suitable for a digest rather than an immediate interruption.",0.85,message_0197
 msg_016,digest,unknown,Message arrived during the user's do-not-disturb window.,0.75,none
-msg_065,digest,business_update,"Offline heuristic stub: priority_score=39, relationship_strength=0.48.",0.75,message_0186;message_0185
-msg_038,mute,spam,"Offline heuristic stub: priority_score=18, relationship_strength=0.25.",0.75,message_0132;message_0131
-msg_086,mute,promotion,"Offline heuristic stub: priority_score=12, relationship_strength=0.45.",0.75,none
+msg_065,digest,promotion,The message is a promotional offer from a verified retailer that the user allows and has previously interacted with.,0.95,message_0261
+msg_038,mute,spam,"The message is a chain-letter style forward asking to share with multiple people, which matches previous spam patterns.",0.98,message_0132;message_0131
+msg_086,digest,business_update,"The user has an active travel booking with Thrillophilia and recent interaction, but the message is a voice note update rather than an urgent notification, fitting into a daily digest.",0.85,none
 msg_014,mute,promotion,User previously opted out of promotions from this business.,0.9,none
-msg_094,mute,promotion,"Offline heuristic stub: priority_score=17, relationship_strength=0.04.",0.75,message_0356;message_0357
-msg_029,mute,spam,"Offline heuristic stub: priority_score=15, relationship_strength=0.69.",0.75,message_0390;message_0332
-msg_105,mute,spam,"Offline heuristic stub: priority_score=1, relationship_strength=0.41.",0.75,message_0373;message_0233
-msg_002,digest,business_update,"Offline heuristic stub: priority_score=42, relationship_strength=0.83.",0.75,message_0371;message_0230
-msg_010,mute,promotion,"Offline heuristic stub: priority_score=14, relationship_strength=0.48.",0.75,message_0011;message_0242
+msg_094,digest,promotion,"The message is a promotional offer from a verified business, but the user has a low open and high dismissal rate for notifications, making a digest appropriate.",0.85,message_0356
+msg_029,digest,promotion,"The message is a marketplace listing for clothing which fits the user's past interaction with similar items in the group, making it appropriate for a digest rather than an immediate interruption.",0.85,message_0332;message_0113
+msg_105,mute,forward,The incoming message is a heavily forwarded health tip of unverified origin with a pattern of being ignored by the user.,0.95,message_0373;message_0233
+msg_002,notify,urgent,"A coworker is asking for a quick call before a client meeting to discuss a critical refund edge case, requiring prompt attention.",0.92,message_0169;message_0266
+msg_010,digest,business_update,"The sender is a verified cinema business sending a feedback request, but the user has opted out of promotions and the priority score is low.",0.85,message_0011
 msg_078,mute,unknown,User has muted this group.,0.8,none
-msg_013,mute,scam,Low-trust sender combined with payment/OTP-style request.,0.8,none
-msg_018,mute,spam,"Offline heuristic stub: priority_score=16, relationship_strength=0.22.",0.75,message_0026;message_0102
-msg_044,digest,business_update,"Offline heuristic stub: priority_score=48, relationship_strength=0.45.",0.75,message_0036;message_0144
-msg_032,mute,spam,"Offline heuristic stub: priority_score=34, relationship_strength=0.69.",0.75,message_0374;message_0285
-msg_106,digest,business_update,"Offline heuristic stub: priority_score=61, relationship_strength=0.72.",0.75,message_0234;message_0377
-msg_006,notify,personal,"Offline heuristic stub: priority_score=75, relationship_strength=1.00.",0.8,message_0410;message_0130
-msg_109,mute,scam,Low-trust sender combined with payment/OTP-style request.,0.8,none
+msg_013,mute,promotion,"The message is an unsolicited commercial promotion sent inside an academic faculty advising group, unrelated to the group's purpose.",0.98,none
+msg_018,mute,spam,The message is a generic reward scam/spam similar to previously reported messages offering fake vouchers.,0.98,message_0026;message_0091
+msg_044,mute,scam,"The message is a phishing attempt demanding urgent OTP verification from an unverified marketplace sender, matching previously reported scam patterns.",0.99,message_0143;message_0144
+msg_032,digest,personal,"The student is asking for class notes with no urgent deadline, matching previous general queries in the study group.",0.82,message_0119;message_0285
+msg_106,notify,event,The sender provided a time-sensitive update about a dance practice location change that requires immediate attention before 7:15.,0.95,message_0234;message_0376
+msg_006,digest,business_update,"The message contains a standard society maintenance notice about office timings and payment reconciliation, suitable for digest rather than urgent notification.",0.85,message_0130
+msg_109,mute,scam,"The message contains suspicious payment requests involving a QR code from unverified sources, resembling a scam attempt reported previously.",0.95,message_0151;message_0152
 msg_108,mute,scam,Business sender is unverified and its message domain does not match its official domain.,0.97,none
 msg_019,mute,scam,Business sender is unverified and its message domain does not match its official domain.,0.97,none
 msg_088,mute,unknown,User has muted this group.,0.8,none
 msg_056,mute,unknown,User has muted this group.,0.8,none
-msg_027,mute,promotion,"Offline heuristic stub: priority_score=14, relationship_strength=0.48.",0.75,message_0272;message_0109
-msg_050,mute,promotion,"Offline heuristic stub: priority_score=32, relationship_strength=0.83.",0.75,message_0156;message_0155
-msg_083,mute,spam,"Offline heuristic stub: priority_score=22, relationship_strength=0.45.",0.75,none
-msg_063,digest,business_update,"Offline heuristic stub: priority_score=53, relationship_strength=0.55.",0.75,message_0364;message_0254
-msg_033,digest,business_update,"Offline heuristic stub: priority_score=60, relationship_strength=0.69.",0.75,message_0409;message_0280
+msg_027,digest,promotion,The message is a promotional travel offer from a verified business that the user has opted into receiving.,0.95,message_0272
+msg_050,notify,business_update,The message contains a health-related appointment or prescription update from a known healthcare business the user actively interacts with.,0.92,message_0279
+msg_083,digest,unknown,"The incoming message is a voice note in a coworker group with moderate priority and no text content, best suited for a digest summary.",0.85,none
+msg_063,mute,scam,"The message demands urgent payment for service reactivation with suspicious instructions to scan a QR code and send a screenshot, which fits scam behavior.",0.98,none
+msg_033,digest,greeting,The message is a routine morning greeting and check-in from a family member which does not require immediate interruption.,0.95,none
 msg_061,mute,unknown,User has muted this group.,0.8,none
-msg_020,digest,business_update,"Offline heuristic stub: priority_score=43, relationship_strength=0.37.",0.75,message_0096;message_0114
+msg_020,mute,scam,"The incoming message contains a suspicious phishing link and urgency typical of scams, coming from a marketplace group where the user ignores promotional content.",0.95,none
 msg_017,mute,unknown,User has muted this group.,0.8,none
 msg_058,mute,unknown,User has muted this group.,0.8,none
 msg_026,mute,scam,Business sender is unverified and its message domain does not match its official domain.,0.97,none
-msg_047,notify,personal,"Offline heuristic stub: priority_score=67, relationship_strength=0.83.",0.8,message_0410;message_0130
-msg_046,mute,spam,"Offline heuristic stub: priority_score=21, relationship_strength=0.41.",0.75,message_0148;message_0024
-msg_042,notify,personal,"Offline heuristic stub: priority_score=67, relationship_strength=0.83.",0.8,message_0057;message_0240
-msg_079,mute,spam,"Offline heuristic stub: priority_score=21, relationship_strength=0.41.",0.75,message_0214;message_0173
-msg_098,digest,business_update,"Offline heuristic stub: priority_score=60, relationship_strength=0.69.",0.75,message_0054;message_0226
-msg_037,digest,business_update,"Offline heuristic stub: priority_score=50, relationship_strength=1.00.",0.75,message_0410;message_0130
-msg_007,mute,spam,"Offline heuristic stub: priority_score=29, relationship_strength=0.57.",0.75,message_0070;message_0275
+msg_047,notify,business_update,An informational update regarding building maintenance from the society group that is relevant to daily living.,0.85,message_0410
+msg_046,mute,scam,"The message asks for an OTP in a family group chat, which is a common scam tactic, and has high risk indicators.",0.95,message_0148
+msg_042,notify,urgent,An urgent security alert about imminent gate closure and vehicle towing requires immediate user attention.,0.95,message_0140;message_0058
+msg_079,mute,scam,"The message demands immediate disclosure of OTP and threatens account blocking, matching known scam patterns identified in previous security advisories.",0.99,message_0213;message_0053;message_0056
+msg_098,notify,urgent,"The sender is requesting an immediate decision regarding a medical appointment, requiring prompt attention.",0.92,message_0168;message_0226
+msg_037,notify,urgent,The message indicates an immediate action required regarding water tank arrival with a strict 10-minute time window.,0.85,none
+msg_007,digest,event,"The message is a community event update about a society potluck with no urgent deadline requiring immediate interruption, suitable for a digest.",0.95,none
 msg_085,mute,scam,Business sender is unverified and its message domain does not match its official domain.,0.97,none
-msg_001,notify,personal,"Offline heuristic stub: priority_score=67, relationship_strength=0.83.",0.8,message_0057;message_0240
-msg_021,notify,personal,"Offline heuristic stub: priority_score=75, relationship_strength=1.00.",0.8,message_0410;message_0130
+msg_001,notify,urgent,An urgent time-sensitive utility and water supply notification from the housing society group regarding water tanker departure.,0.92,message_0057;message_0139
+msg_021,notify,payment,An urgent payment reminder regarding society maintenance was sent to the group and requires user attention.,0.9,none
 msg_028,mute,promotion,User previously opted out of promotions from this business.,0.9,none
-msg_012,mute,spam,"Offline heuristic stub: priority_score=0, relationship_strength=0.14.",0.75,message_0194;message_0193
-msg_064,mute,scam,Low-trust sender combined with payment/OTP-style request.,0.8,none
-msg_103,digest,business_update,"Offline heuristic stub: priority_score=35, relationship_strength=0.69.",0.75,message_0390;message_0332
-msg_031,digest,event,"Offline heuristic stub: priority_score=48, relationship_strength=0.97.",0.75,message_0055;message_0249
-msg_057,digest,business_update,"Offline heuristic stub: priority_score=42, relationship_strength=0.83.",0.75,message_0371;message_0230
+msg_012,mute,forward,"The incoming message is a forwarded chain letter and health myth, which matches a pattern of low-value forwards typically ignored by the user.",0.98,message_0194;message_0247
+msg_064,mute,scam,"The message requests sensitive card details and PIN under false urgency regarding a refund, matching known phishing patterns in retrieved evidence.",0.98,message_0087;message_0183
+msg_103,notify,personal,"The sender is following up on a specific item arrangement and requires a timely response, which matches previous active conversations.",0.88,message_0231;message_0332
+msg_031,notify,urgent,A coworker sent a time-sensitive update regarding an evening sync and action items that require immediate preparation.,0.92,message_0055;message_0249
+msg_057,notify,urgent,"A coworker is asking for urgent assistance on a failing build that blocks a client thread, requiring immediate attention from the user.",0.95,none
 msg_087,mute,unknown,User has muted this group.,0.8,none
-msg_067,digest,business_update,"Offline heuristic stub: priority_score=50, relationship_strength=1.00.",0.75,message_0410;message_0130
-msg_039,notify,personal,"Offline heuristic stub: priority_score=75, relationship_strength=1.00.",0.8,message_0255;message_0037
-msg_082,digest,personal,"Offline heuristic stub: priority_score=42, relationship_strength=0.83.",0.75,message_0380;message_0218
+msg_067,notify,payment,"The message contains an urgent payment reminder and deadline for maintenance fees sent in an official society group, which requires user attention.",0.92,none
+msg_039,notify,personal,A member in the school parents group directed a personal message to the user regarding fee receipt submission for an imminent deadline.,0.88,message_0255;message_0051
+msg_082,notify,urgent,The incoming voice note in a coworker group context resembles prior critical incident alerts regarding checkout and payment systems.,0.85,message_0218
 msg_066,mute,promotion,User previously opted out of promotions from this business.,0.9,none
-msg_049,digest,business_update,"Offline heuristic stub: priority_score=57, relationship_strength=0.83.",0.75,message_0153;message_0291
-msg_015,digest,business_update,"Offline heuristic stub: priority_score=49, relationship_strength=0.48.",0.75,message_0086;message_0085
+msg_049,notify,event,"The message contains a timely and actionable business update regarding an active return pickup schedule, which aligns with the user's recent interactions with the verified business.",0.95,message_0291;message_0154
+msg_015,mute,scam,"The message is requesting sensitive OTP and card information typical of a scam, similar to previous suspicious wallet KYC messages.",0.98,message_0085;message_0199
 msg_051,mute,promotion,User previously opted out of promotions from this business.,0.9,none
-msg_097,digest,business_update,"Offline heuristic stub: priority_score=60, relationship_strength=0.69.",0.75,message_0054;message_0226
-msg_089,mute,spam,"Offline heuristic stub: priority_score=27, relationship_strength=0.04.",0.75,message_0301
-msg_053,mute,spam,"Offline heuristic stub: priority_score=14, relationship_strength=0.69.",0.75,message_0411;message_0253
-msg_059,digest,business_update,"Offline heuristic stub: priority_score=46, relationship_strength=0.41.",0.75,message_0214;message_0173
+msg_097,notify,personal,"The message is a personal update from a known contact with an established history, and it explicitly states there is no urgency, making it appropriate for a standard notification.",0.9,message_0054;message_0225
+msg_089,digest,personal,"The message alerts the user about a lost personal item left at a workshop with a strict same-day deadline, requiring prompt attention.",0.88,none
+msg_053,digest,business_update,"The message is a market research note about semiconductors shared in an investment group without urgent intraday calls, making it suitable for a digest.",0.85,message_0411;message_0161
+msg_059,mute,scam,"The message asks for sensitive account details, which matches known phishing patterns.",0.99,message_0213;message_0056
 msg_024,mute,promotion,User previously opted out of promotions from this business.,0.9,none
-msg_072,mute,spam,"Offline heuristic stub: priority_score=24, relationship_strength=0.48.",0.75,message_0086;message_0085
+msg_072,mute,scam,"The message requests sensitive card, PIN, and OTP details through an unverified external link with urgent threats of account suspension, matching known phishing patterns.",0.99,message_0085;message_0199
 msg_036,mute,scam,Business sender is unverified and its message domain does not match its official domain.,0.97,none
 msg_076,mute,scam,Business sender is unverified and its message domain does not match its official domain.,0.97,none
-msg_055,notify,personal,"Offline heuristic stub: priority_score=67, relationship_strength=0.83.",0.8,message_0387;message_0166
-msg_102,digest,business_update,"Offline heuristic stub: priority_score=42, relationship_strength=0.83.",0.75,message_0371;message_0230
-msg_080,digest,business_update,"Offline heuristic stub: priority_score=50, relationship_strength=1.00.",0.75,message_0410;message_0130
+msg_055,notify,urgent,The sender is requesting an urgent response within a short time window in a group conversation.,0.85,none
+msg_102,notify,urgent,"The message indicates an active production rollback that requires the user to stay online, representing a time-sensitive technical issue.",0.95,message_0371;message_0230
+msg_080,notify,urgent,The message from a group member warns that the gate will be closed in 10 minutes and requires cars to be moved immediately for a repair truck.,0.95,message_0130;message_0150
 msg_093,mute,scam,"First-time contact is asking for payment, OTP, or credentials.",0.93,none
 msg_034,mute,unknown,User has muted this group.,0.8,none
-msg_035,mute,promotion,"Offline heuristic stub: priority_score=14, relationship_strength=0.48.",0.75,message_0126;message_0125
+msg_035,digest,promotion,"The message is a promotional update from a verified business about services the user has opted into receiving, but it is not urgent enough to interrupt immediately.",0.89,message_0281
 msg_101,digest,unknown,Message arrived during the user's do-not-disturb window.,0.75,none
-msg_041,digest,business_update,"Offline heuristic stub: priority_score=50, relationship_strength=0.69.",0.75,message_0137;message_0138
+msg_041,digest,business_update,"The message is a survey update from a business the user interacts with, but does not require an immediate interruption.",0.85,message_0137
 msg_011,mute,unknown,User has muted this group.,0.8,none
-msg_110,digest,business_update,"Offline heuristic stub: priority_score=43, relationship_strength=0.37.",0.75,message_0238;message_0320
-msg_095,mute,scam,Low-trust sender combined with payment/OTP-style request.,0.8,none
+msg_110,mute,scam,"The message attempts to trick the user into providing a login code for workspace access, matching patterns of phishing or scam attempts.",0.98,message_0238
+msg_095,mute,scam,The message attempts credential theft via a fake payment verification link and has associated scam reports in the evidence.,0.99,message_0087;message_0183
 msg_074,mute,unknown,User has muted this group.,0.8,none
-msg_073,mute,scam,Low-trust sender combined with payment/OTP-style request.,0.8,none
-msg_054,mute,scam,Low-trust sender combined with payment/OTP-style request.,0.8,none
-msg_068,mute,spam,"Offline heuristic stub: priority_score=24, relationship_strength=0.48.",0.75,message_0191
-msg_100,digest,business_update,"Offline heuristic stub: priority_score=63, relationship_strength=0.77.",0.75,message_0055;message_0249
+msg_073,mute,scam,"The message is a phishing scam demanding immediate verification through a link, matching known fraudulent patterns in the marketplace group context.",0.99,message_0087;message_0183
+msg_054,mute,scam,"The message is a classic loan fee scam requesting upfront payment via a link, matching patterns of reported financial fraud.",0.98,message_0163;message_0389
+msg_068,digest,event,"The message discusses tentative planning and mentions a poll to be posted later, lacking immediate urgency.",0.85,message_0191
+msg_100,notify,urgent,"The message indicates an urgent issue with the payment worker and client escalation starting in 20 minutes, requiring immediate attention.",0.95,message_0362;message_0228
 msg_062,digest,unknown,Message arrived during the user's do-not-disturb window.,0.75,none
-msg_096,mute,spam,"Offline heuristic stub: priority_score=8, relationship_strength=0.15.",0.75,none
-msg_043,digest,business_update,"Offline heuristic stub: priority_score=55, relationship_strength=1.00.",0.75,message_0410;message_0130
+msg_096,digest,personal,"An unknown sender claims to have found the user's passport at their building reception, which presents an urgent and potentially important personal matter requiring attention.",0.85,none
+msg_043,digest,urgent,An admin forwarded a time-sensitive water tanker notice that requires immediate action within 15 minutes.,0.92,message_0130
 msg_077,digest,unknown,Message arrived during the user's do-not-disturb window.,0.75,none
-msg_081,mute,spam,"Offline heuristic stub: priority_score=22, relationship_strength=0.45.",0.75,none
-msg_025,digest,business_update,"Offline heuristic stub: priority_score=57, relationship_strength=0.83.",0.75,message_0106;message_0105
-msg_084,mute,promotion,"Offline heuristic stub: priority_score=12, relationship_strength=0.45.",0.75,none
-msg_022,digest,business_update,"Offline heuristic stub: priority_score=53, relationship_strength=0.55.",0.75,message_0151;message_0099
+msg_081,digest,event,"The incoming message is a voice note in a school parents group which does not carry immediate high urgency, making it suitable for a digest rather than an immediate interruption.",0.85,none
+msg_025,notify,business_update,The verified business Amazon India sent a delivery update for an active order that the user has previously interacted with.,0.95,message_0004
+msg_084,mute,promotion,"The user has opted out of loan promotions from this verified business, and the incoming voice message is likely a promotional offer that should be muted.",0.89,none
+msg_022,notify,payment,"The message discusses a payment due today with a specific deadline, coming from a relevant group context, requiring user attention.",0.82,message_0151;message_0029

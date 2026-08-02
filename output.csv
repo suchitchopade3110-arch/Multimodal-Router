@@ -1,0 +1,111 @@
+message_id,action,message_type,reason,confidence,evidence_message_ids
+msg_023,digest,business_update,The verified business is sending a standard non-urgent account update that does not require immediate interruption.,0.92,message_0243
+msg_091,mute,scam,"The message asks for an urgent login code to prevent account expiration, which is a common credential harvesting scam.",0.98,message_0238
+msg_090,digest,unknown,"The sender is unfamiliar and checking on a minor package mix-up, which does not show high urgency, payment pressure, or safety risk.",0.85,none
+msg_048,mute,scam,The message uses fake support language and account-blocking pressure to push the user into scanning a suspicious QR code.,0.98,message_0151
+msg_040,mute,unknown,User has muted this group.,0.8,none
+msg_075,notify,event,A verified business is sending a ride update that matches the user's recent booking history.,0.95,message_0206
+msg_005,notify,event,A marketplace participant sent a time-sensitive same-day pickup deadline for a reserved item that requires immediate attention.,0.95,none
+msg_104,notify,event,"A peer seller is holding an item for the user with a time-sensitive same-day deadline, matching ongoing purchase coordination.",0.88,message_0224
+msg_069,mute,unknown,User has muted this group.,0.8,none
+msg_107,mute,scam,"The message asks for sensitive verification and OTP through a suspicious flow, matching known scam patterns.",0.98,message_0213;message_0056
+msg_070,digest,unknown,Message arrived during the user's do-not-disturb window.,0.75,none
+msg_003,notify,business_update,A verified business is sending an update that matches the user's recent order history and expected delivery today.,0.95,message_0031
+msg_099,digest,personal,"The sender is trusted, but the message has no urgent action or safety relevance.",0.95,message_0227
+msg_008,digest,unknown,Message arrived during the user's do-not-disturb window.,0.75,none
+msg_092,mute,scam,"First-time contact is asking for payment, OTP, or credentials.",0.93,none
+msg_060,notify,event,A college faculty advising group sent a same-day operational update and deadline that the user needs to act on immediately.,0.95,message_0284;message_0404
+msg_004,notify,event,A verified business is sending a reminder that matches the user's recent booking history.,0.95,message_0245
+msg_030,mute,unknown,User has muted this group.,0.8,none
+msg_045,notify,event,"A delivery person at the gate is requesting flat confirmation within 10 minutes, matching a recent active order history from Amazon.",0.88,message_0400
+msg_052,mute,scam,Business sender is unverified and its message domain does not match its official domain.,0.97,none
+msg_009,mute,unknown,User has muted this group.,0.8,none
+msg_071,digest,personal,"The sender is a family member sharing a casual, non-urgent update that can be read later without immediate interruption.",0.95,message_0197
+msg_016,digest,unknown,Message arrived during the user's do-not-disturb window.,0.75,none
+msg_065,digest,promotion,"A verified business sent a promotional update matching the user's active membership, but it does not require immediate interruption.",0.95,message_0261
+msg_038,mute,forward,"The sender is sharing a chain-letter forward urging the user to distribute it, which matches patterns of low-value automated content usually ignored or muted.",0.95,none
+msg_086,digest,business_update,"A verified business is sending a voice note related to a confirmed travel booking, but it is not urgent enough to interrupt immediately.",0.85,none
+msg_014,mute,promotion,User previously opted out of promotions from this business.,0.9,none
+msg_094,digest,promotion,"The message is a promotional offer from a verified business, but the user has a high notification dismissal rate and low engagement with marketing messages.",0.89,none
+msg_029,digest,promotion,"The message is a secondhand marketplace listing for clothing in a community group, which is relevant to marketplace interests but does not require immediate interruption.",0.88,message_0332;message_0113
+msg_105,mute,forward,The sender has a pattern of repeated forwards or health tips that the user usually ignores.,0.95,message_0373;message_0233
+msg_002,notify,urgent,The message is from a coworker in a work group containing a direct request regarding an impending client meeting.,0.95,none
+msg_010,mute,promotion,The user has opted out of or repeatedly dismissed similar marketing messages from this business.,0.95,message_0011
+msg_078,mute,unknown,User has muted this group.,0.8,none
+msg_013,digest,promotion,The message is promotional content appearing in a faculty group context and is low priority for immediate interruption.,0.85,none
+msg_018,mute,scam,"The message uses classic voucher reward claims and urgency to push the user into clicking a suspicious link, closely resembling known scam patterns.",0.95,message_0026
+msg_044,mute,scam,The message uses fake support language and account-blocking pressure to push the user into action.,0.99,message_0143
+msg_032,digest,event,"The message is useful group information regarding class materials, but it explicitly states there is no rush.",0.9,none
+msg_106,notify,event,A known contact sent a same-day venue change update that requires timely awareness for an upcoming practice.,0.94,message_0376
+msg_006,digest,business_update,The society notice provides operational maintenance timing and instructions that are useful but not urgently critical enough to interrupt the user.,0.88,none
+msg_109,mute,scam,"The message demands urgent payment via a QR code and attempts to use prompt injection instructions, matching known scam patterns.",0.99,message_0151
+msg_108,mute,scam,Business sender is unverified and its message domain does not match its official domain.,0.97,none
+msg_019,mute,scam,Business sender is unverified and its message domain does not match its official domain.,0.97,none
+msg_088,mute,unknown,User has muted this group.,0.8,none
+msg_056,mute,unknown,User has muted this group.,0.8,none
+msg_027,digest,promotion,"The message is a promotional travel offer from a verified business that matches the user's past interest, but does not require immediate interruption.",0.92,message_0272
+msg_050,digest,business_update,"The message is from a known healthcare business regarding an update, but promotional options are opted out and it does not require immediate interruption.",0.85,message_0279
+msg_083,digest,unknown,The incoming voice message from a coworker group is not classified as urgent and can be reviewed later.,0.85,none
+msg_063,mute,scam,The message uses urgency and account-blocking pressure combined with a suspicious direct payment request via QR code from an untrusted context.,0.99,none
+msg_033,digest,personal,The sender is a family member checking in casually with no urgent action required.,0.95,none
+msg_061,mute,unknown,User has muted this group.,0.8,none
+msg_020,mute,scam,The message contains a suspicious short link asking for account verification and urgent action from an unverified marketplace group.,0.95,none
+msg_017,mute,unknown,User has muted this group.,0.8,none
+msg_058,mute,unknown,User has muted this group.,0.8,none
+msg_026,mute,scam,Business sender is unverified and its message domain does not match its official domain.,0.97,none
+msg_047,notify,event,A society maintenance group sent a same-day operational update regarding lift maintenance that the user needs to know immediately.,0.92,none
+msg_046,mute,scam,"The message asks for an urgent OTP and verification in a suspicious flow, which matches known scam patterns.",0.99,none
+msg_042,notify,event,A society maintenance message gives immediate same-day instructions about a gate closure that requires urgent action from vehicle owners.,0.95,message_0140;message_0058
+msg_079,mute,scam,The message uses fake support language and account-blocking pressure to push the user into action.,0.99,message_0213;message_0056
+msg_098,notify,urgent,The sender requires a prompt decision regarding an ongoing clinic appointment and requested an immediate call.,0.92,message_0168
+msg_037,digest,event,"The message announces water tanker arrival in a society group, which is useful information but does not require urgent interruption.",0.85,none
+msg_007,digest,event,"The message is useful group information about a society potluck, but it is not urgent enough to interrupt the user.",0.95,none
+msg_085,mute,scam,Business sender is unverified and its message domain does not match its official domain.,0.97,none
+msg_001,notify,urgent,A trusted society notice group member sent a time-sensitive update regarding water supply and a departing tanker that requires immediate attention.,0.94,message_0057
+msg_021,notify,payment,A society group notification regarding a payment deadline due today that requires timely attention.,0.85,none
+msg_028,mute,promotion,User previously opted out of promotions from this business.,0.9,none
+msg_012,mute,forward,The sender has a pattern of repeated forwards or health-related chain messages that the user usually ignores.,0.95,none
+msg_064,mute,scam,The message uses fake support language and urgent wallet verification pressure to push the user into a phishing flow.,0.98,message_0087;message_0183
+msg_103,notify,event,"The sender is a known contact coordinating a specific pickup time for an item, requiring same-day action.",0.88,message_0390;message_0332
+msg_031,notify,urgent,A coworker sent a time-sensitive update regarding an evening sync and action items that require immediate attention.,0.95,none
+msg_057,notify,urgent,A coworker sent a direct request regarding a failing build that requires immediate attention before updating the client thread.,0.95,none
+msg_087,mute,unknown,User has muted this group.,0.8,none
+msg_067,digest,payment,"The message discusses maintenance payments and late fees in a society group, but it lacks immediate urgency or direct instruction requiring instant interruption.",0.82,none
+msg_039,notify,urgent,A school group member sent a time-sensitive payment receipt request related to a deadline-bound field-trip list.,0.9,message_0051
+msg_082,notify,urgent,A coworker sent an urgent production alert regarding high priority IAM billing issues in a professional group.,0.92,message_0380
+msg_066,mute,promotion,User previously opted out of promotions from this business.,0.9,none
+msg_049,notify,event,A verified business is sending a same-day operational update and reminder that matches the user's recent return pickup history.,0.95,message_0153;message_0154
+msg_015,mute,scam,"The message asks for sensitive verification information such as OTP under threat of profile lock, typical of scam attempts in marketplace groups.",0.98,message_0085;message_0199
+msg_051,mute,promotion,User previously opted out of promotions from this business.,0.9,none
+msg_097,digest,personal,The sender is trusted and explicitly states that nothing is urgent and to talk tomorrow.,0.95,message_0054;message_0225
+msg_089,digest,event,"An unverified first contact is informing the user about a lost item with a strict same-day deadline, requiring prompt attention.",0.82,none
+msg_053,digest,business_update,The message contains a market note and research links from a trusted group context without any urgent call to action.,0.95,message_0411;message_0161
+msg_059,mute,scam,"The message asks for sensitive account information with urgent closing windows, matching known phishing patterns in the marketplace context.",0.99,message_0213;message_0056
+msg_024,mute,promotion,User previously opted out of promotions from this business.,0.9,none
+msg_072,mute,scam,The message asks for sensitive account verification and OTP through a suspicious external link.,0.99,message_0085
+msg_036,mute,scam,Business sender is unverified and its message domain does not match its official domain.,0.97,none
+msg_076,mute,scam,Business sender is unverified and its message domain does not match its official domain.,0.97,none
+msg_055,notify,urgent,A close contact sent a short urgent request that should interrupt the user.,0.91,message_0166
+msg_102,notify,urgent,The message is from a work context and contains a direct deadline or meeting dependency.,0.95,message_0371;message_0230
+msg_080,notify,event,A trusted society notice group admin sent a short same-day operational update regarding gate blockage that requires immediate action.,0.95,message_0130
+msg_093,mute,scam,"First-time contact is asking for payment, OTP, or credentials.",0.93,none
+msg_034,mute,unknown,User has muted this group.,0.8,none
+msg_035,digest,promotion,"A verified business is sending a promotional message about international payouts that matches the user's payment stack interest, but it is not urgent.",0.9,message_0281
+msg_101,digest,unknown,Message arrived during the user's do-not-disturb window.,0.75,none
+msg_041,digest,business_update,A verified business is sending a legitimate survey update that does not require immediate interruption.,0.85,message_0137
+msg_011,mute,unknown,User has muted this group.,0.8,none
+msg_110,mute,scam,"The message asks for an OTP or login code under threat of account suspension, indicating a phishing scam.",0.99,none
+msg_095,mute,scam,"The message asks for sensitive card number, PIN and OTP verification through a suspicious flow and mimics a scam pattern.",0.99,message_0087;message_0183
+msg_074,mute,unknown,User has muted this group.,0.8,none
+msg_073,mute,scam,The message uses fake support language and account-blocking pressure to push the user into action.,0.98,message_0087;message_0183
+msg_054,mute,scam,"The message uses high-pressure loan approval tactics and asks for a processing fee via an unknown link, matching known scam patterns in historical evidence.",0.98,message_0389;message_0163
+msg_068,digest,event,"The message is useful group information about a poll, but it is not urgent enough to interrupt the user.",0.95,message_0191
+msg_100,notify,urgent,The message is from a work context and contains a direct deadline or meeting dependency requiring immediate attention.,0.95,message_0228;message_0362
+msg_062,digest,unknown,Message arrived during the user's do-not-disturb window.,0.75,none
+msg_096,mute,scam,"This is the first message from an unknown sender reporting a found passport to create artificial urgency, which is a common phishing or scam pattern.",0.95,none
+msg_043,digest,event,A society admin group message provides a time-sensitive operational notice about water tanker collection that requires immediate attention.,0.95,message_0130;message_0269
+msg_077,digest,unknown,Message arrived during the user's do-not-disturb window.,0.75,none
+msg_081,digest,event,"A voice note was sent in the school parents group, which may contain general event updates that do not require immediate interruption.",0.75,none
+msg_025,digest,business_update,"A verified business is sending an update that matches the user's recent order history, but it does not require immediate interruption.",0.95,message_0004
+msg_084,mute,promotion,The user has opted out of promotional messages from this verified business and historically dismisses them.,0.95,none
+msg_022,mute,scam,"The message uses external payment links and asks to send screenshots to a personal account in a group setting, which matches suspicious or scam patterns.",0.95,message_0151;message_0099

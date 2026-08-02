@@ -2,6 +2,11 @@
 the single source of truth every other module imports from."""
 
 import os
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
 
 # --- Closed enums (spec §1). Validated once, centrally, in schema.py. ---
 ACTIONS = ("notify", "digest", "mute")
@@ -16,12 +21,11 @@ FORWARD_DAMPEN_COUNT = 5     # forwarded_count above this -> never notify (cap B
 SPARSE_HISTORY = 3           # fewer same-sender msgs than this -> similarity fallback
 
 # --- Provider ---
-GEMINI_API_KEYS = [
-    key for i in range(1, 5)
-    if (key := os.environ.get(f"GEMINI_API_KEY_{i}"))
-]  # key rotation; never hardcode
+_raw_keys = [os.environ.get(f"GEMINI_API_KEY_{i}") for i in range(1, 5)]
+_raw_keys.append(os.environ.get("GEMINI_API_KEY"))
+GEMINI_API_KEYS = [k.strip() for k in _raw_keys if k and k.strip()]
 GROQ_API_KEY = os.environ.get("GROQ_API_KEY")
-GEMINI_MODEL = "gemini-2.0-flash"                  # confirm exact model at build
+GEMINI_MODEL = "gemini-flash-lite-latest"
 GEMINI_TEMPERATURE = 0
 
 # --- Paths (confirm against the real dataset/ folder before relying on these). ---

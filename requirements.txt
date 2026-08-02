@@ -1,0 +1,8 @@
+pandas==3.0.4
+pydantic==2.13.3
+python-dotenv==1.2.2
+numpy==2.4.4
+pillow==12.3.0
+scikit-learn==1.8.0
+google-genai==2.16.0
+groq==0.37.1

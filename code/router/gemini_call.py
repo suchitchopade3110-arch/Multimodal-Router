@@ -9,6 +9,8 @@ still runs end-to-end (useful for testing the non-LLM parts).
 """
 
 import json
+import sys
+import time
 from typing import Optional
 
 from .schema import Decision
@@ -104,7 +106,8 @@ def decide(ctx: MessageContext, feats: Features, evidence: list[dict],
     try:
         from google import genai
         from google.genai import types
-    except ImportError:
+    except ImportError as e:
+        print(f"[gemini_call] google-genai import failed, using offline stub: {e!r}", file=sys.stderr)
         return _offline_stub(ctx, feats, evidence)
 
     prompt = build_prompt(ctx, feats, evidence, few_shot)
@@ -114,30 +117,38 @@ def decide(ctx: MessageContext, feats: Features, evidence: list[dict],
         contents.append(types.Part.from_bytes(data=media_bytes, mime_type=mime))
 
     for key in config.GEMINI_API_KEYS:
-        try:
-            client = genai.Client(api_key=key)
-            response = client.models.generate_content(
-                model=config.GEMINI_MODEL,
-                contents=contents,
-                config=types.GenerateContentConfig(
-                    temperature=config.GEMINI_TEMPERATURE,
-                    response_mime_type="application/json",
-                    response_schema=RESPONSE_SCHEMA,
-                ),
-            )
-            data = json.loads(response.text)
-            message_type = data.get("message_type", "unknown")
-            return Decision(
-                action=data.get("action", "digest"),
-                message_type=message_type,
-                reason=data.get("reason", ""),
-                confidence=float(data.get("confidence", 0.5)),
-                evidence_message_ids=[str(i) for i in data.get("evidence_message_ids", [])],
-                flags=["scam"] if message_type == "scam" else [],
-                source="llm",
-            )
-        except Exception:
-            continue  # rotate to next key on rate-limit/error
+        client = genai.Client(api_key=key)
+        for attempt in range(5):
+            try:
+                response = client.models.generate_content(
+                    model=config.GEMINI_MODEL,
+                    contents=contents,
+                    config=types.GenerateContentConfig(
+                        temperature=config.GEMINI_TEMPERATURE,
+                        response_mime_type="application/json",
+                        response_schema=RESPONSE_SCHEMA,
+                    ),
+                )
+                data = json.loads(response.text)
+                message_type = data.get("message_type", "unknown")
+                return Decision(
+                    action=data.get("action", "digest"),
+                    message_type=message_type,
+                    reason=data.get("reason", ""),
+                    confidence=float(data.get("confidence", 0.5)),
+                    evidence_message_ids=[str(i) for i in data.get("evidence_message_ids", [])],
+                    flags=["scam"] if message_type == "scam" else [],
+                    source="llm",
+                )
+            except Exception as e:
+                err_str = str(e)
+                if "429" in err_str or "RESOURCE_EXHAUSTED" in err_str or "quota" in err_str.lower():
+                    sleep_time = max(15, 12 * (attempt + 1))
+                    print(f"[gemini_call] 429 rate limit hit, backing off {sleep_time}s (attempt {attempt+1}/5)...", file=sys.stderr)
+                    time.sleep(sleep_time)
+                    continue
+                print(f"[gemini_call] key ...{key[-4:]} failed ({e!r}), rotating/falling back", file=sys.stderr)
+                break  # rotate to next key on non-rate-limit error
 
     return _offline_stub(ctx, feats, evidence)
 
