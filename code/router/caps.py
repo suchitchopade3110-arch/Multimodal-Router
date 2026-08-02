@@ -23,20 +23,28 @@ def apply_caps(d: Decision, ctx: MessageContext, feats: Features) -> Decision:
 
 def _cap_to(d: Decision, ceiling: str, why: str) -> Decision:
     """Lower d.action to `ceiling` if it currently outranks it."""
-    # TODO: if _RANK[d.action] > _RANK[ceiling]: set action, append why to source
-    raise NotImplementedError
+    if _RANK[d.action] > _RANK[ceiling]:
+        d.action = ceiling
+        d.source = f"{d.source}+{why}" if d.source else why
+    return d
 
 
 def _b7_new_sender_ceiling(d: Decision, ctx: MessageContext) -> Decision:
     """New/unverified sender -> max digest, never notify (scoped to sender)."""
-    raise NotImplementedError
+    if ctx.sender.get("is_first_contact"):
+        d = _cap_to(d, "digest", "cap:B7")
+    return d
 
 
 def _b8_forward_dampening(d: Decision, ctx: MessageContext) -> Decision:
     """forwarded_count > threshold -> never notify (unless emergency already fired)."""
-    raise NotImplementedError
+    if ctx.forwarded_count > config.FORWARD_DAMPEN_COUNT:
+        d = _cap_to(d, "digest", "cap:B8")
+    return d
 
 
 def _b9_confidence_floor(d: Decision) -> Decision:
     """confidence < floor -> default digest, never mute."""
-    raise NotImplementedError
+    if d.confidence < config.CONFIDENCE_FLOOR and d.action != "mute":
+        d = _cap_to(d, "digest", "cap:B9")
+    return d

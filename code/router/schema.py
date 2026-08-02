@@ -8,7 +8,7 @@ here — no other stage re-implements them.
 from dataclasses import dataclass, field
 from typing import Optional
 
-from pydantic import BaseModel, field_validator
+from pydantic import BaseModel, ValidationError, field_validator
 
 from . import config
 
@@ -37,20 +37,23 @@ class OutputRow(BaseModel):
     @field_validator("action")
     @classmethod
     def _action_enum(cls, v: str) -> str:
-        # TODO: assert v in config.ACTIONS
-        raise NotImplementedError
+        if v not in config.ACTIONS:
+            raise ValueError(f"invalid action: {v!r}")
+        return v
 
     @field_validator("message_type")
     @classmethod
     def _type_enum(cls, v: str) -> str:
-        # TODO: assert v in config.MESSAGE_TYPES
-        raise NotImplementedError
+        if v not in config.MESSAGE_TYPES:
+            raise ValueError(f"invalid message_type: {v!r}")
+        return v
 
     @field_validator("reason")
     @classmethod
     def _reason_nonempty(cls, v: str) -> str:
-        # TODO: assert non-empty, references a concrete signal (spec §1)
-        raise NotImplementedError
+        if not v or not v.strip():
+            raise ValueError("reason must be non-empty")
+        return v.strip()
 
 
 def finalize(message_id: str, decision: Decision, retrieved_ids: set[str]) -> OutputRow:
@@ -60,7 +63,30 @@ def finalize(message_id: str, decision: Decision, retrieved_ids: set[str]) -> Ou
     - Enforces the scam invariant one last time (spec §2 rule 3).
     - On validation failure, fall back to unknown/digest rather than crashing.
     """
-    # TODO: filter evidence against retrieved_ids; join with ';' or 'none'
-    # TODO: if "scam" in decision.flags and decision.action == "notify": force mute
-    # TODO: build OutputRow(...); on ValidationError return safe fallback row
-    raise NotImplementedError
+    kept_ids = [i for i in decision.evidence_message_ids if i in retrieved_ids]
+    evidence_str = ";".join(kept_ids) if kept_ids else "none"
+
+    action = decision.action
+    if "scam" in decision.flags and action == "notify":
+        action = "mute"
+
+    confidence = max(0.0, min(1.0, decision.confidence))
+
+    try:
+        return OutputRow(
+            message_id=message_id,
+            action=action,
+            message_type=decision.message_type,
+            reason=decision.reason,
+            confidence=confidence,
+            evidence_message_ids=evidence_str,
+        )
+    except ValidationError:
+        return OutputRow(
+            message_id=message_id,
+            action="digest",
+            message_type="unknown",
+            reason="fallback: decision failed validation",
+            confidence=0.5,
+            evidence_message_ids="none",
+        )

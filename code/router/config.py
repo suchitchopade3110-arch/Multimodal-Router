@@ -16,7 +16,11 @@ FORWARD_DAMPEN_COUNT = 5     # forwarded_count above this -> never notify (cap B
 SPARSE_HISTORY = 3           # fewer same-sender msgs than this -> similarity fallback
 
 # --- Provider ---
-GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY")  # never hardcode
+GEMINI_API_KEYS = [
+    key for i in range(1, 5)
+    if (key := os.environ.get(f"GEMINI_API_KEY_{i}"))
+]  # key rotation; never hardcode
+GROQ_API_KEY = os.environ.get("GROQ_API_KEY")
 GEMINI_MODEL = "gemini-2.0-flash"                  # confirm exact model at build
 GEMINI_TEMPERATURE = 0
 
@@ -27,3 +31,11 @@ OUTPUT_PATH = os.path.join(DATASET_DIR, "output.csv")
 # Sensitive-action keywords for the first-contact gate (gate A1).
 # NOTE: keep this list under review; it's the weakest, keyword-based part.
 SENSITIVE_ACTION_HINTS = ("otp", "password", "login code", "verify", "pay", "upi", "qr")
+
+# Emergency keywords for gate A3's narrow override (gate A4/A6 only).
+EMERGENCY_HINTS = ("emergency", "accident", "hospital", "ambulance", "urgent help", "life threatening")
+
+# Promotional-intent keywords for gate A5 (scopes the opt-out mute to promo-looking
+# content only, so transactional/business_update messages aren't muted by mistake).
+PROMO_HINTS = ("% off", "percent off", "discount", "sale", "offer", "coupon", "promo",
+               "deal", "cashback", "limited time", "hurry", "shop now", "buy now")
