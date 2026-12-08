@@ -15,6 +15,7 @@ from .data_loader import MessageContext
 from . import config
 
 TOP_K = 5
+GROUP_K = 2   # chosen: a couple of same-group look-alikes, not enough to swamp the sender's own history
 
 
 class EvidenceRetriever:
@@ -26,41 +27,57 @@ class EvidenceRetriever:
         )
 
     def retrieve(self, ctx: MessageContext) -> list[dict]:
-        """Return candidate evidence rows (id, text, reactions), recency-sorted.
-        Tier 1 first; fall back to Tier 2 if fewer than config.SPARSE_HISTORY."""
+        """C9. Candidate evidence for one message, each tagged same_sender True/False:
+        1. this user's history from the same sender / business, ranked by text
+           similarity to the incoming message (recency breaks ties; recency only
+           when the message has no text, e.g. voice);
+        2. plus up to GROUP_K similar messages from OTHER senders in the same group
+           (scam waves and repeated forwards usually come from several members);
+        3. if still fewer than SPARSE_HISTORY, similar messages from the rest of
+           this user's history."""
         user_hist = self._merged[self._merged["user_id"] == ctx.user_id]
+        query = ctx.raw.get("message_text") or ""
 
         sender_user_id = ctx.sender.get("sender_user_id")
         business_id = ctx.business.get("business_id") or ctx.raw.get("business_id")
         if sender_user_id:
-            same_sender = user_hist[user_hist["sender_user_id"] == sender_user_id]
+            mask = user_hist["sender_user_id"] == sender_user_id
         elif business_id:
-            same_sender = user_hist[user_hist["business_id"] == business_id]
+            mask = user_hist["business_id"] == business_id
         else:
-            same_sender = user_hist.iloc[0:0]
+            mask = pd.Series(False, index=user_hist.index)
+        same = self._rank(user_hist[mask], query, require_sim=False).head(TOP_K)
+        picked = [self._to_record(r, True) for _, r in same.iterrows()]
 
-        same_sender = same_sender.sort_values("created_at", ascending=False)
-        candidates = same_sender.head(TOP_K)
+        group_id = ctx.raw.get("group_id")
+        if group_id:
+            others = user_hist[(~mask) & (user_hist["group_id"] == group_id)]
+            for _, r in self._rank(others, query, require_sim=True).head(GROUP_K).iterrows():
+                picked.append(self._to_record(r, False))
 
-        if len(candidates) < config.SPARSE_HISTORY:
-            candidates = self._tfidf_fallback(ctx, user_hist)
+        if len(picked) < config.SPARSE_HISTORY:
+            seen = {p["message_id"] for p in picked}
+            rest = user_hist[~user_hist["message_id"].isin(seen)]
+            for _, r in self._rank(rest, query, require_sim=True).head(TOP_K - len(picked)).iterrows():
+                picked.append(self._to_record(r, False))
+        return picked
 
-        return [self._to_record(row) for _, row in candidates.iterrows()]
-
-    def _tfidf_fallback(self, ctx: MessageContext, user_hist: pd.DataFrame) -> pd.DataFrame:
-        """Tier 2: TF-IDF cosine similarity over this user's message history."""
-        if user_hist.empty:
-            return user_hist
-        texts = user_hist["message_text"].fillna("").tolist()
-        query = ctx.raw.get("message_text") or ""
-        try:
-            vectorizer = TfidfVectorizer(stop_words="english")
-            matrix = vectorizer.fit_transform(texts + [query])
-        except ValueError:
-            return user_hist.iloc[0:0]
-        sims = cosine_similarity(matrix[-1], matrix[:-1]).flatten()
-        ranked = user_hist.assign(_similarity=sims).sort_values("_similarity", ascending=False)
-        return ranked[ranked["_similarity"] > 0].head(TOP_K)
+    @staticmethod
+    def _rank(df: pd.DataFrame, query: str, require_sim: bool) -> pd.DataFrame:
+        """Sort by TF-IDF cosine to `query` (desc), then recency (desc).
+        require_sim=True drops rows with zero similarity (used for non-sender tiers)."""
+        if df.empty:
+            return df
+        sims = [0.0] * len(df)
+        if query.strip():
+            try:
+                vec = TfidfVectorizer(stop_words="english")
+                m = vec.fit_transform(df["message_text"].fillna("").tolist() + [query])
+                sims = cosine_similarity(m[-1], m[:-1]).flatten()
+            except ValueError:
+                pass
+        ranked = df.assign(_sim=sims).sort_values(["_sim", "created_at"], ascending=[False, False])
+        return ranked[ranked["_sim"] > 0] if require_sim else ranked
 
     @staticmethod
     def _to_int(value) -> int:
@@ -69,8 +86,9 @@ class EvidenceRetriever:
         return int(float(value))
 
     @classmethod
-    def _to_record(cls, row: pd.Series) -> dict:
+    def _to_record(cls, row: pd.Series, same_sender: bool = True) -> dict:
         return {
+            "same_sender": same_sender,
             "message_id": row.get("message_id", ""),
             "message_text": row.get("message_text", ""),
             "created_at": row.get("created_at", ""),

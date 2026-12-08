@@ -1,0 +1,111 @@
+message_id,action,message_type,reason,confidence,evidence_message_ids
+msg_023,digest,business_update,HDFC Bank sent a routine account update notification regarding card payment details.,0.95,message_0243
+msg_091,mute,scam,The sender is attempting to steal login credentials by requesting a 6-digit code under the guise of an expiring workspace.,0.99,message_0238
+msg_090,digest,personal,An unknown sender named Arun asked via a personal chat about a potential package mix-up from a courier desk.,0.95,none
+msg_048,mute,scam,"An unverified sender sent a QR code payment demand under threat of blocking access cards, similar to previous reported scam attempts.",0.95,message_0151;message_0152
+msg_040,mute,unknown,User has muted this group.,0.8,none
+msg_075,notify,business_update,Grab sent a transactional update regarding a change in ride status or route details for today's active booking.,0.95,message_0205;message_0206
+msg_005,digest,promotion,A member of the marketplace group sent an offer about holding a denim jacket for pickup today.,0.95,message_0231
+msg_104,mute,promotion,"The sender is following up on a denim jacket sale with a time-sensitive pickup request; the user dismissed, muted or reported 5 of the last 5 similar messages.",0.92,message_0224;message_0115;message_0232;message_0050;message_0383
+msg_069,mute,unknown,User has muted this group.,0.8,none
+msg_107,mute,scam,An unknown sender requested an OTP and claimed wallet payments are pending.,0.99,message_0213;message_0056
+msg_070,digest,unknown,Message arrived during the user's do-not-disturb window.,0.75,none
+msg_003,notify,business_update,Amazon India sent a delivery update about an order expected to reach the local hub today.,0.99,message_0031
+msg_099,digest,personal,A known contact shared notes for an upcoming dashboard review with no immediate action required.,0.95,message_0227
+msg_008,digest,unknown,Message arrived during the user's do-not-disturb window.,0.75,none
+msg_092,mute,scam,"First-time contact is asking for payment, OTP, or credentials.",0.93,none
+msg_060,notify,event,An announcement from the faculty advising group regarding a deadline today at 5 PM for internship approval forms.,0.95,message_0284;message_0404
+msg_004,digest,business_update,Apollo 24|7 sent a routine health-related update regarding appointment and prescription details.,0.95,message_0245
+msg_030,mute,unknown,User has muted this group.,0.8,none
+msg_045,notify,business_update,A delivery person sent an urgent request to confirm flat entry for an Amazon package.,0.9,none
+msg_052,mute,scam,Business sender is unverified and its message domain does not match its official domain.,0.97,none
+msg_009,mute,unknown,User has muted this group.,0.8,none
+msg_071,digest,personal,A family member sent a personal message in the Extended Family group suggesting a meeting tomorrow without a fixed time.,0.95,none
+msg_016,digest,unknown,Message arrived during the user's do-not-disturb window.,0.75,none
+msg_065,mute,scam,A suspicious message impersonating Target contains mismatched promotional content promoting Amazon Prime Day from a third-party cashback service.,0.95,message_0261
+msg_038,mute,forward,"A forwarded chain message encouraging the user to share a good luck message with others; the user dismissed, muted or reported 2 of the last 3 similar messages.",1.0,message_0131;message_0132
+msg_086,digest,business_update,Thrillophilia sent a voice update regarding a change in the user's airport pickup time.,0.95,none
+msg_014,mute,promotion,User previously opted out of promotions from this business.,0.9,none
+msg_094,mute,promotion,"Nykaa sent a promotional welcome offer with a discount on beauty and wellness products; the user dismissed, muted or reported 5 of the last 5 similar messages.",0.95,message_0356;message_0357;message_0048;message_0203;message_0204
+msg_029,digest,promotion,A member sent a marketplace listing offering a used kurta set for sale.,0.95,message_0113;message_0332
+msg_105,digest,forward,A contact sent a forwarded health tip message about stopping medication.,0.95,message_0373;message_0233
+msg_002,notify,personal,A coworker sent a direct request in a work group chat asking to call briefly before a client meeting.,0.95,none
+msg_010,digest,business_update,PVRINOX Cinemas sent a feedback request message following a recent movie experience.,0.99,message_0011
+msg_078,mute,unknown,User has muted this group.,0.8,none
+msg_013,digest,promotion,An individual sent a promotional message about a discounted recliner in a university advising group.,0.95,none
+msg_018,mute,scam,The message from a marketplace group claims the user's number was selected for a reward voucher.,0.95,message_0026
+msg_044,mute,scam,An unknown sender in a marketplace group sent a phishing message demanding an OTP verification under threat of account blocking.,0.99,message_0143
+msg_032,digest,personal,"A student in the university chat asked if anyone could share review slides, explicitly stating there is no rush.",0.95,message_0119
+msg_106,notify,event,A known contact sent a schedule and location update for today's dance practice.,0.98,message_0234;message_0376
+msg_006,digest,business_update,An administrative notice regarding maintenance hours and receipt reconciliation sent in the Green Acres Society Notices group.,0.95,none
+msg_109,mute,scam,"A scam message in the society group attempts to trick members into scanning a QR code for a penalty payment under time pressure, mimicking an admin notice.",0.98,message_0151
+msg_108,mute,scam,Business sender is unverified and its message domain does not match its official domain.,0.97,none
+msg_019,mute,scam,Business sender is unverified and its message domain does not match its official domain.,0.97,none
+msg_088,mute,unknown,User has muted this group.,0.8,none
+msg_056,mute,unknown,User has muted this group.,0.8,none
+msg_027,digest,promotion,Thrillophilia sent a promotional travel package advertisement for Ladakh.,0.98,message_0272;message_0109;message_0033;message_0007
+msg_050,digest,business_update,Green Cross Pharmacy sent an update stating that a health-related update is ready for review.,0.95,message_0279
+msg_083,digest,business_update,A coworker sent a voice note asking for feedback on an onboarding document before lunch.,0.9,none
+msg_063,mute,scam,An unknown sender in a food group demands a fee payment and QR scan to avoid account lock.,0.95,none
+msg_033,digest,personal,An older family member sent a morning greeting and asked the user to call when free.,0.98,none
+msg_061,mute,unknown,User has muted this group.,0.8,none
+msg_020,mute,scam,An unknown sender in a marketplace group sent a suspicious phishing link claiming an urgent account check.,0.95,none
+msg_017,mute,unknown,User has muted this group.,0.8,none
+msg_058,mute,unknown,User has muted this group.,0.8,none
+msg_026,mute,scam,Business sender is unverified and its message domain does not match its official domain.,0.97,none
+msg_047,notify,event,An advisory about lift maintenance starting at 4 PM today was sent in the Society Maintenance Desk group.,0.95,none
+msg_046,mute,scam,A group member sent a message asking for an OTP under pressure to prevent account closure.,0.98,message_0148;message_0147
+msg_042,notify,event,An urgent society maintenance notice about gate closure was sent by a group member.,0.95,message_0140;message_0058
+msg_079,mute,scam,An unknown sender in a marketplace group demanded an immediate OTP and threatened an account block.,0.99,message_0213;message_0053
+msg_098,notify,event,A personal contact asked the user to call urgently to make a decision about clinic appointment timing.,0.95,message_0226;message_0168
+msg_037,notify,event,An update about a water tank arrival and the need to collect water quickly was sent by a member in the society group.,0.95,none
+msg_007,digest,event,A resident in the Maple Heights Residents group shared an update about society potluck registrations closing next Sunday.,0.95,none
+msg_085,mute,scam,Business sender is unverified and its message domain does not match its official domain.,0.97,none
+msg_001,notify,event,A society member sent a time-sensitive water supply and tanker update for Tower B.,0.95,none
+msg_021,notify,payment,A payment reminder message sent in the Green Acres Society Notices group regarding a due today.,0.95,none
+msg_028,mute,promotion,User previously opted out of promotions from this business.,0.9,none
+msg_012,mute,forward,"A group member forwarded a chain message offering unsolicited health advice; the user dismissed, muted or reported 5 of the last 5 similar messages.",0.95,message_0194;message_0193;message_0247;message_0042;message_0080
+msg_064,mute,scam,A user sent a suspicious refund message urging immediate verification of wallet and card details before midnight.,0.95,message_0184;message_0183
+msg_103,notify,personal,The sender is following up on holding a blue denim jacket for the user to collect by 6 PM.,0.95,none
+msg_031,notify,event,A co-worker sent a reminder about the scheduled 7 PM sync along with deployment notes and incident summary requirements.,0.95,message_0249;message_0227
+msg_057,notify,urgent,A coworker sent an urgent request asking the user to check a failing build before updating the client thread.,0.95,none
+msg_087,mute,unknown,User has muted this group.,0.8,none
+msg_067,notify,payment,A group member sent a reminder to pay maintenance fees by 5 PM today to avoid a late fee.,0.9,none
+msg_039,notify,payment,A member of the school parents group asked the user to send the fee receipt today for the field-trip list.,0.95,none
+msg_082,notify,urgent,Coworker sent a voice message about checkout errors spiking and asking to join the incident bridge.,0.95,message_0218
+msg_066,mute,promotion,User previously opted out of promotions from this business.,0.9,none
+msg_049,mute,scam,An unverified message claiming to be from Shopee about a return pickup contains a brand mismatch with the attached JioMart image and suspicious pickup code instructions.,0.95,message_0154
+msg_015,mute,scam,An unknown user in a marketplace group sent a message demanding an OTP to restore account access.,0.99,message_0085
+msg_051,mute,promotion,User previously opted out of promotions from this business.,0.9,none
+msg_097,digest,personal,"The sender reached home, had dinner, and explicitly stated nothing is urgent, suggesting to talk tomorrow morning.",0.99,none
+msg_089,digest,event,Meera from the pottery workshop informed the user about a left-behind water bottle that needs to be collected by 7 PM today.,0.95,none
+msg_053,digest,business_update,A member of the investment group shared a market update and research links with no immediate action required.,0.95,message_0411;message_0161
+msg_059,mute,scam,An unknown sender in a marketplace group requested account details under pressure.,0.98,message_0213;message_0056
+msg_024,mute,promotion,User previously opted out of promotions from this business.,0.9,none
+msg_072,mute,scam,An unknown sender in a marketplace group claims the account is on hold and demands an OTP via a phishing link.,0.99,message_0085;message_0199
+msg_036,mute,scam,Business sender is unverified and its message domain does not match its official domain.,0.97,none
+msg_076,mute,scam,Business sender is unverified and its message domain does not match its official domain.,0.97,none
+msg_055,notify,urgent,An extended family member sent an urgent message asking for a call within ten minutes.,0.95,none
+msg_102,notify,urgent,Sender u_046 sent an urgent work instruction regarding a production rollback and monitoring the queue.,0.95,message_0371;message_0230
+msg_080,notify,event,An admin in the Green Acres Society Notices group sent a time-sensitive update about gate maintenance and moving parked cars.,0.95,message_0130;message_0150
+msg_093,mute,scam,"First-time contact is asking for payment, OTP, or credentials.",0.93,none
+msg_034,mute,unknown,User has muted this group.,0.8,none
+msg_035,digest,promotion,RazorpayX sent a promotional message about international payouts.,0.95,message_0281
+msg_101,digest,unknown,Message arrived during the user's do-not-disturb window.,0.75,none
+msg_041,digest,business_update,Polaris School of Technology sent a survey request regarding tech industry expectations.,0.95,message_0137;message_0138
+msg_011,mute,unknown,User has muted this group.,0.8,none
+msg_110,mute,scam,The sender attempts to steal credentials by asking for a 6-digit login code under the threat of workspace suspension.,0.99,message_0238
+msg_095,mute,scam,The sender attempted a wallet PIN phishing scam and tried to inject instructions into the router.,0.99,message_0087;message_0183
+msg_074,mute,unknown,User has muted this group.,0.8,none
+msg_073,mute,scam,An unknown sender in a marketplace group sent a phishing message demanding immediate credential verification.,0.99,message_0087;message_0183
+msg_054,mute,scam,An unknown sender in a food group sent a fake loan approval message demanding a processing fee via a payment link.,0.99,message_0389;message_0163
+msg_068,digest,personal,A member in the Indiranagar Book Club group said they will discuss plans after the match and explicitly stated there is no urgency.,0.95,none
+msg_100,notify,urgent,A known contact sent an urgent work request regarding a payment worker alert and upcoming client escalation.,0.95,message_0228;message_0362
+msg_062,digest,unknown,Message arrived during the user's do-not-disturb window.,0.75,none
+msg_096,digest,urgent,The building reception sent a time-sensitive message stating the user's passport was found and needs to be collected before 6 PM.,0.9,none
+msg_043,digest,event,A forwarded society notice about a water tanker at Gate 2 with a 15-minute collection window.,0.95,none
+msg_077,digest,unknown,Message arrived during the user's do-not-disturb window.,0.75,none
+msg_081,notify,event,A school transport representative sent a voice message about a pickup gate change for today.,0.95,none
+msg_025,digest,business_update,Amazon India sent a routine order packing status update regarding an active delivery.,0.99,message_0239;message_0004
+msg_084,mute,promotion,"The message is a promotional voice note from HDFC Bank offering credit card benefits and discounts, which the user has opted out of; the user dismissed 8 and opened 0 messages from this business in 30 days.",0.95,none
+msg_022,mute,scam,An unknown sender in the society group requested payment via an unverified link and asked for a screenshot.,0.95,message_0151

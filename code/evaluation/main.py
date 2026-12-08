@@ -11,22 +11,25 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # make `router` importable
 
 from router import config
-from router.data_loader import load_all, build_context
-from router.retrieval import EvidenceRetriever
-from router.pipeline import route_message
+import os
+
+from router.data_loader import load_all
+from router.runner import run_rows
 
 
 def evaluate() -> None:
     tables = load_all(config.DATASET_DIR)
-    labeled = tables["sample_messages"]        # held-out set (also used for few-shot)
-    retriever = EvidenceRetriever(tables["message_history"], tables["message_events"])
-
-    preds, golds = [], []
-    for row in labeled.to_dict("records"):
-        ctx = build_context(row, tables)
-        # NOTE: exclude this row from its own few-shot set to avoid leakage.
-        preds.append(route_message(ctx, retriever, few_shot=[]).model_dump())
-        golds.append(row)
+    labeled = tables["sample_messages"]        # held-out set; few-shot disabled here
+    run_dir = sys.argv[1] if len(sys.argv) > 1 else os.path.join("runs", "latest")
+    golds = labeled.to_dict("records")
+    # Inputs only: strip label columns so nothing downstream can see them.
+    inputs = [{k: v for k, v in g.items()
+               if k not in ("action", "message_type", "reason", "confidence", "evidence_message_ids")}
+              for g in golds]
+    preds = run_rows(inputs, tables, few_shot=[],
+                     trace_path=os.path.join(run_dir, "trace_sample.jsonl"))
+    n_fallback = sum(1 for p in preds if p["reason"].startswith("fallback:"))
+    print(f"flagged fallback rows: {n_fallback}/{len(preds)}")
 
     # report all five criteria:
     action_acc = _action_accuracy_and_confusion(preds, golds)   # 1: exact match + confusion matrix

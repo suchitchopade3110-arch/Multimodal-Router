@@ -1,0 +1,6 @@
+# Tested with Python 3.14.3 on Windows 11 (2026-12-08).
+pandas>=3.0
+scikit-learn>=1.8
+pydantic>=2.13
+google-genai>=2.16
+httpx>=0.28

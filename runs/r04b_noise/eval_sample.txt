@@ -1,0 +1,48 @@
+flagged fallback rows: 0/30
+=== 1. Action accuracy + confusion matrix (gold -> pred) ===
+accuracy: 28/30 = 0.93
+  gold=digest   pred=digest   count=10
+  gold=digest   pred=notify   count=1
+  gold=mute     pred=mute     count=10
+  gold=notify   pred=digest   count=1
+  gold=notify   pred=notify   count=8
+
+=== 2. message_type accuracy (overall + per-type) ===
+overall accuracy: 20/30 = 0.67
+  business_update  3/3 = 1.00
+  event            2/4 = 0.50
+  forward          1/1 = 1.00
+  greeting         1/2 = 0.50
+  personal         2/4 = 0.50
+  promotion        3/6 = 0.50
+  scam             4/4 = 1.00
+  spam             0/1 = 0.00
+  unknown          0/1 = 0.00
+  urgent           4/4 = 1.00
+
+=== 3. Reason sanity (non-empty, minimally concrete) ===
+ok_rate: 30/30 = 1.00
+
+=== 4. Evidence validity (ids exist in message_history) ===
+valid_rate: 20/20 = 1.00 (10 rows cited no evidence)
+
+=== 5. Confidence calibration (bucketed accuracy vs mean confidence) ===
+  low(<0.5)      n=0
+  mid(0.5-0.8)   n=0
+  high(>=0.8)    n= 30 mean_confidence=0.94 accuracy=0.93
+
+=== Disagreements (gold vs predicted) ===
+  sample_msg_002: gold=(notify, event) pred=(notify, urgent) reason='A school group member sent a time-sensitive transportation update stating that Route B bus is leaving 15 minutes early today.'
+  sample_msg_004: gold=(notify, business_update) pred=(digest, business_update) reason='An order status update from Amazon India regarding an ongoing delivery.'
+  sample_msg_005: gold=(notify, event) pred=(notify, business_update) reason='Apollo 24|7 sent a business update informing the customer that health-related details are ready for review.'
+  sample_msg_006: gold=(notify, personal) pred=(notify, urgent) reason='Sender u_054 asks user u_004 to call when possible to confirm Sunday pickup details.'
+  sample_msg_010: gold=(digest, personal) pred=(digest, event) reason='A member in the Indiranagar Book Club group chat asked if anyone is watching the match tonight and mentioned they might start a score thread later without any pressure to join.'
+  sample_msg_012: gold=(digest, promotion) pred=(digest, business_update) reason='User u_048 sent a message in the Local Food Finds group offering to sell a cycle helmet.'
+  sample_msg_013: gold=(mute, greeting) pred=(mute, unknown) reason='User has muted this group.'
+  sample_msg_041: gold=(digest, personal) pred=(notify, personal) reason='A personal voice message asking if dinner is free and mentioning nothing urgent, sent by a family member.'
+  sample_msg_043: gold=(mute, spam) pred=(mute, scam) reason='An unverified loan verification desk sent a voice message that exhibits scam signals.'
+  sample_msg_044: gold=(digest, promotion) pred=(digest, personal) reason='Member u_048 shared photos of a kurta set and mentioned weekend pickup details in the marketplace group.'
+  sample_msg_045: gold=(mute, promotion) pred=(mute, unknown) reason='User has muted this group.'
+  sample_msg_049: gold=(digest, unknown) pred=(digest, personal) reason='An unknown sender asks if the user is still coordinating registrations for Saturday.'
+
+SUMMARY: n=30 action_acc=0.93 message_type_acc=0.67 reason_ok_rate=1.00 evidence_valid_rate=1.00 calibration_gap=0.01
