@@ -15,3 +15,6 @@ temp_repo/
 dataset/output_FINAL.csv
 dataset/output_BACKUP.csv
 dataset/output_SAFE*.csv
+
+# per-run model caches (re-creatable)
+runs/*/cache/

@@ -1,15 +1,17 @@
 """CLI entry point. Loads the dataset, routes every message, writes output.csv.
 
 Usage:
-    GEMINI_API_KEY=... DATASET_DIR=dataset python code/main.py
+    put GEMINI_API_KEY_1=... in .env (repo root), then: python code/main.py
 """
 
 import csv
 
 from router import config
-from router.data_loader import load_all, build_context
-from router.retrieval import EvidenceRetriever
-from router.pipeline import route_message
+import os
+import sys
+
+from router.data_loader import load_all
+from router.runner import run_rows
 
 OUTPUT_COLUMNS = [
     "message_id", "action", "message_type", "reason", "confidence", "evidence_message_ids",
@@ -33,15 +35,14 @@ def load_few_shot(tables) -> list[dict]:
 
 
 def main() -> None:
+    run_dir = sys.argv[1] if len(sys.argv) > 1 else os.path.join("runs", "latest")
     tables = load_all(config.DATASET_DIR)
-    retriever = EvidenceRetriever(tables["message_history"], tables["message_events"])
     few_shot = load_few_shot(tables)
 
-    rows = []
-    for msg in tables["messages"].to_dict("records"):
-        ctx = build_context(msg, tables)
-        out = route_message(ctx, retriever, few_shot)
-        rows.append(out.model_dump())
+    rows = run_rows(tables["messages"].to_dict("records"), tables, few_shot,
+                    trace_path=os.path.join(run_dir, "trace_messages.jsonl"))
+    n_fallback = sum(1 for r in rows if r["reason"].startswith("fallback:"))
+    print(f"flagged fallback rows: {n_fallback}/{len(rows)}")
 
     # One row per input message — no drops, no dupes (spec §1).
     assert len(rows) == len(tables["messages"]), "row count must match messages.csv"

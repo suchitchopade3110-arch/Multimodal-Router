@@ -23,6 +23,7 @@ class Decision:
     evidence_message_ids: list[str] = field(default_factory=list)
     flags: list[str] = field(default_factory=list)   # e.g. "scam", "alert"
     source: str = ""                                  # e.g. "gate:A1", "llm", "cap:B7"
+    facts: dict = field(default_factory=dict)         # model-described booleans (C4)
 
 
 class OutputRow(BaseModel):

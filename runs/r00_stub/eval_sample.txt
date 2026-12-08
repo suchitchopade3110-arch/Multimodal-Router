@@ -1,0 +1,64 @@
+=== 1. Action accuracy + confusion matrix (gold -> pred) ===
+accuracy: 13/30 = 0.43
+  gold=digest   pred=digest   count=3
+  gold=digest   pred=mute     count=8
+  gold=mute     pred=digest   count=2
+  gold=mute     pred=mute     count=8
+  gold=notify   pred=digest   count=4
+  gold=notify   pred=mute     count=3
+  gold=notify   pred=notify   count=2
+
+=== 2. message_type accuracy (overall + per-type) ===
+overall accuracy: 6/30 = 0.20
+  business_update  1/3 = 0.33
+  event            1/4 = 0.25
+  forward          0/1 = 0.00
+  greeting         0/2 = 0.00
+  personal         0/4 = 0.00
+  promotion        3/6 = 0.50
+  scam             1/4 = 0.25
+  spam             0/1 = 0.00
+  unknown          0/1 = 0.00
+  urgent           0/4 = 0.00
+
+=== 3. Reason sanity (non-empty, minimally concrete) ===
+ok_rate: 30/30 = 1.00
+
+=== 4. Evidence validity (ids exist in message_history) ===
+valid_rate: 23/23 = 1.00 (7 rows cited no evidence)
+
+=== 5. Confidence calibration (bucketed accuracy vs mean confidence) ===
+  low(<0.5)      n=0
+  mid(0.5-0.8)   n= 24 mean_confidence=0.75 accuracy=0.29
+  high(>=0.8)    n=  6 mean_confidence=0.82 accuracy=1.00
+
+=== Disagreements (gold vs predicted) ===
+  sample_msg_001: gold=(notify, urgent) pred=(notify, personal) reason='Offline heuristic stub: priority_score=75, relationship_strength=1.00.'
+  sample_msg_002: gold=(notify, event) pred=(notify, personal) reason='Offline heuristic stub: priority_score=75, relationship_strength=1.00.'
+  sample_msg_003: gold=(notify, urgent) pred=(digest, business_update) reason='Offline heuristic stub: priority_score=42, relationship_strength=0.83.'
+  sample_msg_004: gold=(notify, business_update) pred=(digest, business_update) reason='Offline heuristic stub: priority_score=57, relationship_strength=0.83.'
+  sample_msg_005: gold=(notify, event) pred=(mute, promotion) reason='Offline heuristic stub: priority_score=32, relationship_strength=0.83.'
+  sample_msg_006: gold=(notify, personal) pred=(mute, spam) reason='Offline heuristic stub: priority_score=30, relationship_strength=0.60.'
+  sample_msg_007: gold=(digest, promotion) pred=(mute, promotion) reason='Offline heuristic stub: priority_score=14, relationship_strength=0.48.'
+  sample_msg_008: gold=(digest, event) pred=(mute, spam) reason='Offline heuristic stub: priority_score=24, relationship_strength=0.48.'
+  sample_msg_009: gold=(digest, greeting) pred=(digest, business_update) reason='Offline heuristic stub: priority_score=49, relationship_strength=0.48.'
+  sample_msg_010: gold=(digest, personal) pred=(mute, spam) reason='Offline heuristic stub: priority_score=24, relationship_strength=0.48.'
+  sample_msg_011: gold=(digest, business_update) pred=(mute, promotion) reason='Offline heuristic stub: priority_score=14, relationship_strength=0.48.'
+  sample_msg_012: gold=(digest, promotion) pred=(mute, spam) reason='Offline heuristic stub: priority_score=30, relationship_strength=0.60.'
+  sample_msg_013: gold=(mute, greeting) pred=(mute, unknown) reason='User has muted this group.'
+  sample_msg_014: gold=(mute, forward) pred=(mute, spam) reason='Offline heuristic stub: priority_score=0, relationship_strength=0.25.'
+  sample_msg_019: gold=(mute, scam) pred=(digest, business_update) reason='Offline heuristic stub: priority_score=49, relationship_strength=0.48.'
+  sample_msg_041: gold=(digest, personal) pred=(mute, spam) reason='Offline heuristic stub: priority_score=22, relationship_strength=0.45.'
+  sample_msg_042: gold=(notify, urgent) pred=(mute, spam) reason='Offline heuristic stub: priority_score=22, relationship_strength=0.45.'
+  sample_msg_043: gold=(mute, spam) pred=(mute, promotion) reason='Offline heuristic stub: priority_score=12, relationship_strength=0.45.'
+  sample_msg_044: gold=(digest, promotion) pred=(digest, event) reason='Offline heuristic stub: priority_score=35, relationship_strength=0.69.'
+  sample_msg_045: gold=(mute, promotion) pred=(mute, unknown) reason='User has muted this group.'
+  sample_msg_046: gold=(notify, event) pred=(digest, event) reason='Offline heuristic stub: priority_score=50, relationship_strength=1.00.'
+  sample_msg_048: gold=(digest, business_update) pred=(mute, promotion) reason='Offline heuristic stub: priority_score=18, relationship_strength=0.55.'
+  sample_msg_049: gold=(digest, unknown) pred=(mute, spam) reason='Offline heuristic stub: priority_score=20, relationship_strength=0.39.'
+  sample_msg_050: gold=(digest, personal) pred=(digest, business_update) reason='Offline heuristic stub: priority_score=60, relationship_strength=0.69.'
+  sample_msg_051: gold=(notify, urgent) pred=(digest, business_update) reason='Offline heuristic stub: priority_score=63, relationship_strength=0.77.'
+  sample_msg_052: gold=(mute, scam) pred=(digest, business_update) reason='Offline heuristic stub: priority_score=49, relationship_strength=0.48.'
+  sample_msg_053: gold=(mute, scam) pred=(mute, spam) reason='Offline heuristic stub: priority_score=21, relationship_strength=0.41.'
+
+SUMMARY: n=30 action_acc=0.43 message_type_acc=0.20 reason_ok_rate=1.00 evidence_valid_rate=1.00 calibration_gap=0.40
