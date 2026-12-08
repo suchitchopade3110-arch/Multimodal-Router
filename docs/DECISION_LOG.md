@@ -189,3 +189,8 @@ KEPT: no break anywhere; sample gain is only +1 (below the 3-row bar), kept for 
 masked by DND; types no longer forced) which the full-set diff shows directly but labels cannot score.
 New gap found: call_model retries only APIError; a network error (httpx.ReadError etc.) is not retried — the runner
 still flags the row (row_error), so it is visible, not silent.
+
+## 15. Change C8 — retry network errors (httpx.TransportError) in call_model
+Record: metric = no fallback rows from transient network drops; breaks nothing (no prompt/key change); cost 0 calls.
+Controls (fake client, sleeps stubbed): network error then success -> answer after 2 calls; network error every time ->
+4 attempts then RuntimeError -> flagged fallback row; API 400 -> 1 call, not retried. Cached sample: 29/30, 25/30, 0 flagged (unchanged).

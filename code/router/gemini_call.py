@@ -221,6 +221,7 @@ def call_model(prompt: str, media: Optional[bytes], mime: Optional[str],
     if _quota_exhausted:
         raise QuotaExhausted("quota exhausted earlier in this run")
 
+    import httpx
     from google import genai
     from google.genai import types, errors
 
@@ -256,6 +257,13 @@ def call_model(prompt: str, media: Optional[bytes], mime: Optional[str],
                 time.sleep(_retry_delay(e, attempt))
                 continue
             raise RuntimeError(f"api_error {e.code}: {_redact(str(e))[:300]}")
+        except httpx.TransportError as e:
+            # C8: network drop / timeout / connection reset -> same capped retry as 5xx.
+            last = e
+            if attempt < MAX_ATTEMPTS - 1:
+                time.sleep(min(2.0 * (2 ** attempt), MAX_WAIT_S))
+                continue
+            raise RuntimeError(f"network_error {type(e).__name__}: {_redact(str(e))[:300]}")
         except json.JSONDecodeError as e:
             raise RuntimeError(f"bad_json: {e}")
     raise RuntimeError(f"retries_exhausted: {_redact(str(last))[:300]}")
