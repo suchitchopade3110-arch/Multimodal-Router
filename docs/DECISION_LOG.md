@@ -170,3 +170,22 @@ no sample change; cost 0 calls (rules only, all cached).
 Result: sample unchanged (29/30, 24/30, 0 rows differ); messages: exactly 1 row changed (msg_086 digest -> notify); 0 API calls.
 Kept as a bug fix, not as a score gain: it does not meet the ">= 3 rows" bar and was never claimed to; the sample has
 no verified-mismatch business row that needs attention, so the sample cannot measure it.
+
+## 14. Change C7 — gates A4 (muted group) and A6 (DND) become post-model caps  [runs/r07_gatecaps/]
+Record: metric type on sample (24/30), should fix 013 / 045 types and let 9 media rows reach the model; could break
+muted-group rows where the model claims urgency; cost ~2 sample + ~20 full calls. A3 keyword override retired.
+Muted group: mute unless model says safety_emergency or (needs_attention_now and type=urgent). DND: notify -> digest unless emergency.
+First two attempts: both new sample calls (013, 045) -> 503 "high demand"; the cap still muted the flagged rows, so action
+stayed right. A plain "Reply OK" call also 503s -> service-wide outage, not this change. Background job waits up to 30 min.
+Background wait job: 6 min of 503s, then died on httpx.ReadError (WinError 10053, local connection abort) because the
+poll script only caught APIError. Model answered again shortly after; reran in foreground.
+Result r07: sample action 29/30 (=), type 25/30 (+1: 045 unknown->promotion; 013 unknown->forward, gold greeting,
+text says "Forwarding because..."), 0 breaks, 0 flagged.
+Full 110 vs r06: type `unknown` 20 -> 0; media rows that reached the model 14 -> 20 of 23; rows with evidence `none`
+62 -> 44; 2 actions changed, both digest -> mute/scam (msg_070 Hinglish "OTP leak, open link", msg_016 "account blocked
+unless you login at account-login.in") — the old DND gate had routed these scams to digest before the model saw them.
+Muted-group override to notify fired 0 times; muted_group cap 3, dnd cap 1.
+KEPT: no break anywhere; sample gain is only +1 (below the 3-row bar), kept for the structural fix (scams no longer
+masked by DND; types no longer forced) which the full-set diff shows directly but labels cannot score.
+New gap found: call_model retries only APIError; a network error (httpx.ReadError etc.) is not retried — the runner
+still flags the row (row_error), so it is visible, not silent.

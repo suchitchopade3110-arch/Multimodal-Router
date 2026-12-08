@@ -15,8 +15,9 @@ from . import config
 
 def run_gates(ctx: MessageContext) -> Optional[Decision]:
     """Run A1..A7 in order; return first Decision or None."""
-    for gate in (_a1_scam_hardmute, _a2_first_contact_sensitive, _a4_group_muted,
-                 _a5_promo_opted_out, _a6_dnd_window):
+    # C7: A4 (muted group) and A6 (DND) no longer short-circuit; they are caps applied
+    # after the model (caps.py) so the model still types, reads media and cites evidence.
+    for gate in (_a1_scam_hardmute, _a2_first_contact_sensitive, _a5_promo_opted_out):
         d = gate(ctx)
         if d is not None:
             # A3 emergency override may lift A4/A6 (not A1/A2). Apply here.
