@@ -25,6 +25,9 @@ def _int(v) -> int:
 def ignored_history(ctx: MessageContext, evidence: list[dict]) -> tuple[bool, list[str], str]:
     """Does this user habitually ignore this sender? Uses reactions to retrieved
     same-sender history, and for businesses the user_business_history counters."""
+    # C9: `evidence` is the similarity-ranked retrieval (sender first, then look-alikes from
+    # the group / user history): the signal is "similar messages were ignored" (measured:
+    # sender-only recency missed sample 014 and 047, whose senders have 1-2 past messages).
     ignored = [e for e in evidence
                if e.get("notification_dismissed") or e.get("muted_after_message") or e.get("message_reported")]
     if len(evidence) >= MIN_HISTORY and len(ignored) / len(evidence) > IGNORED_RATE:

@@ -194,3 +194,39 @@ still flags the row (row_error), so it is visible, not silent.
 Record: metric = no fallback rows from transient network drops; breaks nothing (no prompt/key change); cost 0 calls.
 Controls (fake client, sleeps stubbed): network error then success -> answer after 2 calls; network error every time ->
 4 attempts then RuntimeError -> flagged fallback row; API 400 -> 1 call, not retried. Cached sample: 29/30, 25/30, 0 flagged (unchanged).
+
+## 16. Change C9 — evidence retrieval: similarity-ranked sender history + same-group look-alikes  [runs/r09_retrieval/]
+Record: metric = gold evidence recall in candidates (21/31) and gold ids cited; could break ignored-history mutes and
+model judgments (prompt evidence changes); cost ~28 sample calls. GROUP_K=2 chosen, not swept.
+Candidate recall (code only): 21/31 -> 28/31 (misses: 001, and voice/image rows 042, 044 with no text to match).
+First attempt: action 29 -> 26. Trace: 014/047 lost the ignored-history mute.
+Detour (rejected): computed ignored-history from the sender's 5 most recent messages -> still lost 014/047; their senders
+have only 2 and 1 past messages. The old code had fallen back to *similar messages from anyone*, which is what the labels
+describe ("repeatedly dismissed similar marketing messages"). Code-only comparison of the rule over all 30 rows:
+old fires on 7, sender-recent on 5 (misses 014, 047), new similarity retrieval on 8 = all 5 gold non-scam mutes + 020/043/052
+(all gold mute as scam/spam) and 0 rows that should not be muted -> rule reads the full similarity retrieval.
+Final r09 (cached, 0 new calls after the first run): action 28/30 (-1: 004), type 25/30 (=: 013 fixed, 005 broke),
+evidence gold ids cited 10/31 -> 17/31, precision 0.28 -> 0.40, rows citing none 12 -> 9 (gold has 2).
+004 diagnosis: retrieved the SAME 4 messages as r07, only in a different order; the model flipped needs_attention_now
+True -> False. That is prompt-order sensitivity of the model, not a retrieval error.
+Full 110 (r09): 3 attempts; first 4 then 2 rows flagged `quota_exhausted` (msg_046, msg_027) -> flash-lite daily free
+quota is used up (~400 calls today by my count; exact limit unknown because QuotaExhausted text is cut at 300 chars,
+which dropped the quotaId — small trace gap to fix). msg_046 is an OTP scam that the fallback routed to digest, so this
+output must not ship: dataset/output.csv restored to the committed r07 output (0 fallbacks). runs/r09_retrieval/output.csv
+keeps the partial result for review only.
+108 answered rows vs r07: 6 actions changed (2 are the flagged rows), evidence `none` 44 -> 36, 15 types changed.
+- msg_025 Amazon "order ... reach the local hub today" digest -> notify (same pattern as sample 004, gold notify) — better.
+- msg_004 Apollo health update digest -> notify (same pattern as sample 005, gold notify) — likely better.
+- msg_006 society "Maintenance closes at 5 PM today" digest -> notify/event — plausible.
+- msg_049 Shopee "return pickup today 2-5 PM" mute/scam -> notify. Checked img_007 myself: a JioMart paper bag, i.e. a
+  photo of the parcel, while the sender is verified Shopee with matching domain shopee.sg and a 3120-day-old account.
+  The earlier scam call rested only on "brand in photo differs" — weak; notify is defensible, not certain.
+- msg_103 personal "kept the jacket aside, collect by 6 PM" notify/personal -> digest/promotion — debatable.
+Status: C9 code NOT committed yet; waiting for quota reset to fill 2 rows and re-validate.
+
+## 17. Packaging (2026-12-08)
+- code/README.md (setup, run, design, results, limits) and code/requirements.txt (pip --dry-run resolves; documented
+  evaluation command reproduces r09 0.93 / 0.83 from cache).
+- Root README.md had an unresolved merge conflict committed in e533268 (starter README vs a one-line
+  "# Multimodal-Router" stub). Kept the starter README, removed markers and stub, added a pointer to code/README.md.
+- C9 code committed with runs/r09_retrieval as a PARTIAL full run (2 quota-flagged rows); dataset/output.csv stays r07.
